@@ -1,0 +1,17 @@
+﻿census_year,target_architecture,source_population,assigned_population,unresolved_population,coverage_percent,districts,districts_with_assigned_population,districts_without_assigned_population,source_measure
+1993,1993,22010688,22010688,0,100.0,1793,1793,0,raw_person_count
+1993,2007,22010688,22010688,0,100.0,1834,1834,0,raw_person_count
+1993,2017,22010688,22010688,0,100.0,1874,1874,0,raw_person_count
+1993,2025,22010688,22010688,0,100.0,1892,1892,0,raw_person_count
+2007,1993,27412157,27412157,0,100.0,1793,1792,1,raw_person_count
+2007,2007,27412157,27412157,0,100.0,1834,1833,1,raw_person_count
+2007,2017,27412157,27412157,0,100.0,1874,1871,3,raw_person_count
+2007,2025,27412157,27412157,0,100.0,1892,1887,5,raw_person_count
+2017,1993,29381884,29381884,0,100.0,1793,1786,7,raw_person_count
+2017,2007,29381884,29381884,0,100.0,1834,1832,2,raw_person_count
+2017,2017,29381884,29381884,0,100.0,1874,1874,0,raw_person_count
+2017,2025,29381884,29381884,0,100.0,1892,1874,18,raw_person_count
+2025,1993,32706028,32706028,0,100.0,1793,1793,0,tabulated_population_available_age_columns
+2025,2007,32706028,32706028,0,100.0,1834,1834,0,tabulated_population_available_age_columns
+2025,2017,32706028,32706028,0,100.0,1874,1874,0,tabulated_population_available_age_columns
+2025,2025,32706028,32706028,0,100.0,1892,1892,0,tabulated_population_available_age_columns

@@ -1,0 +1,189 @@
+{
+  "title": "Peru population viewer — source catalog",
+  "date": "2026-12-01",
+  "scope": "Sources actually used or explicitly identified as context; no new population acquisition or remapping.",
+  "references": [
+    {
+      "id": "INEI1993",
+      "group": "refCensus",
+      "title": "Censos Nacionales 1993: IX de Población y IV de Vivienda",
+      "author": "INEI",
+      "year": "1993",
+      "url": "https://www.inei.gob.pe/estadisticas/censos/",
+      "notes": {
+        "es": "Fuente utilizada: registros personales locales de censo_1993_pais.dta, 22 010 688 personas. El enlace institucional identifica el censo y sus servicios; no certifica que la descarga actual sea idéntica al archivo local.",
+        "en": "Input used: local person records from censo_1993_pais.dta, 22,010,688 people. The institutional link identifies the census and its services; it does not certify byte identity with the local file."
+      },
+      "access_status": "institutional directory verified; legacy Redatam endpoint timed out",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "INEI2007",
+      "group": "refCensus",
+      "title": "Censos Nacionales 2007: XI de Población y VI de Vivienda",
+      "author": "INEI",
+      "year": "2007",
+      "url": "https://www.inei.gob.pe/estadisticas/censos/",
+      "notes": {
+        "es": "Fuente utilizada: registros personales de la distribución local auditada, agregados sin expansión: 27 412 157 personas. Las claves censales y las correspondencias geográficas se conservan por separado.",
+        "en": "Input used: audited local person records, aggregated without expansion: 27,412,157 people. Census keys and geographic crosswalks are maintained separately."
+      },
+      "access_status": "institutional directory verified; legacy Redatam endpoint timed out",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "INEI2017",
+      "group": "refCensus",
+      "title": "Censos Nacionales 2017: XII de Población, VII de Vivienda y III de Comunidades Indígenas",
+      "author": "INEI",
+      "year": "2017",
+      "url": "https://censos2017.inei.gob.pe/redatam/",
+      "notes": {
+        "es": "Fuente utilizada: CPV2017_POB.sav, 29 381 884 registros personales. No se expande con factor_pond. El portal Redatam es una referencia de consulta; no se atribuye al visor un enlace persona–centro poblado que no fue demostrado.",
+        "en": "Input used: CPV2017_POB.sav, 29,381,884 person records, without factor_pond expansion. Redatam is a consultation reference; the viewer does not claim an unverified person-to-population-center linkage."
+      },
+      "access_status": "official directory and frames entry verified; interactive query not rerun",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "INEI2025",
+      "group": "refCensus",
+      "title": "Censos Nacionales 2025: sistema de consulta Redatam",
+      "author": "INEI",
+      "year": "2025",
+      "url": "https://redatamcpv2025.inei.gob.pe/",
+      "notes": {
+        "es": "Fuente utilizada: exportación local de tabulados por edad, 1 893 unidades fuente y 32 706 028 personas. No son microdatos. La nota territorial guardada refiere al 15 de julio de 2026; esta edición no repite la consulta remota.",
+        "en": "Input used: saved age tabulations, 1,893 source units and 32,706,028 people; not microdata. The saved territorial note refers to July 15, 2026. This edition does not rerun the remote query."
+      },
+      "access_status": "official directory and frames entry verified; interactive query not rerun",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "INEI2007_PROFILE",
+      "group": "refCensus",
+      "title": "Perú: Perfil Sociodemográfico. Censos Nacionales 2007",
+      "author": "INEI",
+      "year": "2008",
+      "url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib0776/libro.pdf#page=17",
+      "notes": {
+        "es": "Página 17: distingue población censada y omitida; documenta que Carmen Alto no fue censado porque las autoridades no permitieron el levantamiento. Respalda conservar su faltante de 2007, sin convertirlo en cero.",
+        "en": "Page 17 separates enumerated and omitted population and documents non-enumeration in Carmen Alto because the authorities did not allow the census. It supports retaining the 2007 missing value rather than zero."
+      },
+      "access_status": "PDF inspected; page 17 note verified",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "INEI2017_CONTROL",
+      "group": "refCensus",
+      "title": "Metodología y procedimientos estadísticos de estimación de la población total a nivel de provincias y distritos — Anexo 5",
+      "author": "INEI",
+      "year": "s. f.",
+      "url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1604/Libro03.pdf",
+      "notes": {
+        "es": "El Anexo 5 separa población censada y total de 2017. Se utilizaron controles censados en la auditoría de códigos; no se reemplazaron los conteos de personas por estimaciones expandidas.",
+        "en": "Annex 5 separates 2017 enumerated and total population. Enumerated counts supported the code audit; expanded estimates did not replace person counts."
+      },
+      "access_status": "PDF and Annex 5 verified; inconsistent front-matter year not adopted",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "INEI_IDE",
+      "group": "refMaps",
+      "title": "Infraestructura de Datos Espaciales del INEI",
+      "author": "INEI",
+      "year": "s. f.",
+      "url": "https://ide.inei.gob.pe/",
+      "notes": {
+        "es": "Portal de referencia geográfica. Sus descargas visibles de límites se identifican como actualizadas a 2023; no se presentan como la procedencia exacta de las cuatro versiones locales ni se sustituyen los mapas con ellas.",
+        "en": "Geographic reference portal. Its visible boundary downloads are labeled as updated to 2023; they are not represented as the exact provenance of the four local versions or substituted for them."
+      },
+      "access_status": "portal inspected; boundary downloads labeled 2023",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "MAP1993",
+      "group": "refMaps",
+      "title": "Peru1793 · 1 793 distritos",
+      "author": "Referencia local / local reference",
+      "year": "1993",
+      "url": "downloads/map_catalog.csv",
+      "notes": {
+        "es": "peru1793_districts_1993_redatam.parquet. La derivación original de sus límites históricos no ha sido certificada independientemente.",
+        "en": "peru1793_districts_1993_redatam.parquet. The original derivation of historical boundaries has not been independently certified."
+      },
+      "access_status": "local",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "MAP2007",
+      "group": "refMaps",
+      "title": "censoDistritos2007 · 1 834 distritos",
+      "author": "INEI / SIGMINAM",
+      "year": "2007",
+      "url": "downloads/map_catalog.csv",
+      "notes": {
+        "es": "censoDistritos2007.zip. La metadata indica INEI 2007, pero Bagua registra 25/04/2008. Se conserva el aviso de uso interno SIGMINAM.",
+        "en": "censoDistritos2007.zip. Metadata identifies INEI 2007, but Bagua is dated April 25, 2008. The SIGMINAM internal-use notice is retained."
+      },
+      "access_status": "local",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "MAP2017",
+      "group": "refMaps",
+      "title": "censoDistritos2017 · 1 874 distritos",
+      "author": "Referencia local / local reference",
+      "year": "2017",
+      "url": "downloads/map_catalog.csv",
+      "notes": {
+        "es": "censoDistritos2017.zip. Su procedencia local identifica 2017; el título QMD interno dice censoDistritos2007. La contradicción queda documentada.",
+        "en": "censoDistritos2017.zip. Local lineage identifies 2017; the embedded QMD title says censoDistritos2007. This discrepancy remains documented."
+      },
+      "access_status": "local",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "MAP2025",
+      "group": "refMaps",
+      "title": "Censo2025popFinalFixed · 1 892 distritos",
+      "author": "INEI; derivado local / local derivative",
+      "year": "2025",
+      "url": "downloads/map_catalog.csv",
+      "notes": {
+        "es": "Censo2025popFinalFixed.gpkg. Registro OFICIO 033872-2025-INEI-DNCE. La correspondencia de las 1 893 unidades tabuladas al mapa de 1 892 conserva el tratamiento Sangani/Perené.",
+        "en": "Censo2025popFinalFixed.gpkg. Registration OFICIO 033872-2025-INEI-DNCE. Mapping 1,893 tabulated units to 1,892 map units retains the Sangani/Perené treatment."
+      },
+      "access_status": "local",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "PERU_PANEL",
+      "group": "refLocal",
+      "title": "Panel de población distrital · cuatro censos × cuatro mapas · v5",
+      "author": "Favio Leiva",
+      "year": "2026",
+      "url": "downloads/population_panel_all_maps.parquet",
+      "notes": {
+        "es": "Base utilizada por este visor: 29 572 observaciones, población de fuentes disponibles, enteros y faltantes originales. Derivado aceptado del proyecto Perú; no es una publicación oficial del INEI.",
+        "en": "Viewer baseline: 29,572 observations, population in available sources, original integer counts and missing values. Accepted Peru project derivative; not an official INEI publication."
+      },
+      "access_status": "local",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "PERU_METHOD",
+      "group": "refLocal",
+      "title": "Método, decisiones de asignación y procedencia de esta edición",
+      "author": "Favio Leiva",
+      "year": "2026",
+      "url": "downloads/METHODS.txt",
+      "notes": {
+        "es": "Incluye reglas administrativas y geográficas, casos de pluralidad de 2017, predominio territorial y proxy de 2025, la discrepancia Santa Rosa y las fórmulas de color. Los hashes originales se conservan en source_manifest.json.",
+        "en": "Covers administrative and geographic rules, 2017 plurality cases, 2025 territorial dominance and proxy, the Santa Rosa discrepancy, and color formulas. Original hashes are retained in source_manifest.json."
+      },
+      "access_status": "local",
+      "checked_on": "2026-12-01"
+    }
+  ]
+}

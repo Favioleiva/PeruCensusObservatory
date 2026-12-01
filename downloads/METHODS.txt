@@ -1,0 +1,148 @@
+PERÚ OBSERVATORY — POPULATION VIEWER / OBSERVATORIO DE POBLACIÓN
+Contract 02. Local edition, 2026-12-01. Author: Favio Leiva.
+
+ESPAÑOL
+Fuentes: entrega aceptada y congelada del Contrato 1. La única fuente de
+población es PopulationPanels_PersonSources_v5_Completed2025, panel distrital
+de 29572 observaciones. SHA256 del Parquet:
+6caf2172b5cd6730480d44e7a6547e52b4a679b14a714fbd35217f7f6da81cad.
+Los valores no se recalculan desde atributos poblacionales de los mapas.
+1993/2007/2017: registros personales agregados; 2025: tabulados Redatam de
+edades, 1893 unidades fuente. No hay registros personales en este sitio.
+Totales por censo y cada mapa: 22010688 / 27412157 / 29381884 / 32706028.
+No se estima población no censada. Universo: fuentes disponibles aceptadas.
+
+Mapas aceptados: 1993 (1793), 2007 (1834), 2017 (1874), 2025 (1892).
+1993: referencia local Peru1793; derivación histórica original no certificada
+independientemente. Fuente original peru1793_districts_1993_redatam.parquet.
+2007: censoDistritos2007.zip, INEI/SIGMINAM. La metadata dice INEI 2007, pero
+Bagua 010201 incluye FECHA=25/04/2008. Aviso de uso interno SIGMINAM conservado.
+2017: censoDistritos2017.zip, referencia local de 1874 distritos; QMD interno
+con título censoDistritos2007. No se oculta esta discrepancia.
+2025: Censo2025popFinalFixed.gpkg, INEI OFICIO 033872-2025-INEI-DNCE. Los
+tabulados contienen 1893 unidades y documentación territorial del 2026-07-15.
+El mapa tiene 1892 unidades; se conserva la correspondencia aceptada, incluida
+Sangani/Perené. Año censal y versión cartográfica son conceptos diferentes.
+El catálogo local conserva versiones, hashes y notas de estas fuentes.
+
+Asignaciones: claves administrativas, centros poblados y decisiones inferidas
+aceptadas en C01. No se rehacen diccionarios ni se certifica precisión individual.
+Los grupos se asignaron completos, sin reparto fraccionario por área. En 2017,
+la pluralidad rural de Tumán asignó 1868 personas a Chiclayo (861/1868 habitantes
+de centros compatibles, 46.092077%); Yarinacocha asignó 4857 a Campo Verde
+(2258/4857, 46.489603%). Son criterios de decisión, no probabilidades personales.
+El cierre 2025 añadió 27 enlaces pendientes mediante predominio territorial
+>=90% y un enlace mediante proxy poblacional 2017: 29753 habitantes tabulados
+de Andrés Avelino Cáceres Dorregaray fueron asignados a Ayacucho en mapa 2007.
+28346/28472 habitantes de centros 2017 apoyaban ese destino; no se afirma que
+ese porcentaje describa la ubicación de la población 2025.
+Documentación fuente: reportes C01 PersonToMaps2017_v4_FinalPlurality y
+AdministrativeToMaps2025_v2_Completed. Estas notas resumen decisiones aceptadas.
+Santa Rosa 2025 -> mapa1993: enlace previo a Ramón Castilla160401, discrepancia
+con referencia administrativa Yavarí160403. Se conserva para auditoría posterior
+de límites históricos; este visor no corrige ni recertifica el enlace.
+
+100% asignado significa asignación de toda la población de fuentes disponibles;
+no precisión geográfica100%, cobertura censal completa ni todos los destinos
+con dato. NA por mapas1993/2007/2017/2025:
+1993:0/0/0/0; 2007:1/1/3/5; 2017:7/2/0/18; 2025:0/0/0/0.
+Carmen Alto050104 es NA solo en2007. Los NA nunca se convierten en cero.
+
+La serie usa los años reales (1993,2007,2017,2025); NA interrumpe la línea.
+Media anual=sum(población disponible)/n(distritos con dato), por mapa y año.
+Mediana excluye NA. Rankings ordenan población y luego código ascendente.
+Búsqueda afecta solo tabla y CSV filtrado; no totales, rankings ni colores.
+
+Colores: panel_color_scales.json v6, un dominio por mapa para cuatro censos.
+a=mínimo; m=media aritmética no nula; b=máximo; x=log10(población).
+t=0.5*(x-log10(a))/(log10(m)-log10(a)) para población<=m.
+t=0.5+0.5*(x-log10(m))/(log10(b)-log10(m)) para población>m.
+RGB en t=0,.25,.5,.75,1: (43,92,159),(116,173,209),(254,224,144),
+(244,109,67),(215,48,39). Interpolación lineal RGB; NA gris(130,139,147).
+Leyenda: mínimo abajo, media al centro y máximo arriba. Sin percentiles.
+La media del panel no es el promedio anual ni el total nacional.
+
+Cartografía de pantalla: simplificación de25m con topología preservada en CEA
+(lat_ts=-9.5,lon_0=-75,WGS84), todos los códigos, partes e islas conservados.
+No se usa para recalcular conteos. Descargas: GPKG idénticos aC01 con atributos
+originales; GeoJSON4326 sin simplificar, solo campos geográficos permitidos.
+Los atributos originales de población de GPKG NO son el panel mostrado.
+CSV: códigos de seis dígitos entre comillas, importar columnas *_code como
+texto; enteros originales; faltante vacío. Excel puede eliminar ceros iniciales
+si se abre con autodetección numérica. Se recomienda importación explícita.
+JPG: imágenes v6 originales completas, independientes del zoom/selección.
+
+ENGLISH
+Sources: accepted, frozen Contract1; district population panel v5,29572 rows.
+The Parquet SHA256 is shown above.1993/2007/2017 aggregate person records;
+2025 uses Redatam age tabulations for1893 source units, not microdata.
+National totals on every map:22010688/27412157/29381884/32706028.
+Unenumerated population is not estimated. Original map population attributes
+are not used to generate the displayed population.
+Four accepted maps contain1793/1834/1874/1892 districts.1993 is a local Peru1793
+reference without independently certified original historical derivation.
+2007 metadata identifies INEI2007 but includes Bagua dated April25,2008 and a
+SIGMINAM internal-use notice.2017's local lineage is preserved despite an
+embedded QMD title naming2007.2025 carries INEI2025 registration, while its
+1893-unit tabulations reference territorial documentation dated July15,2026.
+The map has1892 units; accepted correspondence, including Sangani/Perené,
+is preserved. Map vintage is separate from census observation year.
+
+Assignments retain accepted administrative, population-center and inferred
+decisions. Whole groups were assigned without fractional area weighting.
+2017 rural plurality decisions:1868 Tumán residents assigned to Chiclayo,
+supported by861/1868 compatible population-center residents(46.092077%);
+4857 Yarinacocha residents assigned to Campo Verde, supported by2258/4857
+(46.489603%). These percentages are decision criteria, not individual
+probabilities.2025 closure assigned27 pending links by >=90% territorial
+predominance, plus one2017 proxy:29753 tabulated residents from Andrés Avelino
+Cáceres Dorregaray assigned to Ayacucho on the2007 map.28346/28472 population-
+center residents in2017 supported that destination; this is not a measured
+2025 residential share. Source reports: C01 PersonToMaps2017_v4_FinalPlurality
+and AdministrativeToMaps2025_v2_Completed.
+Santa Rosa2025 ->1993 remains assigned to Ramón Castilla160401, with a known
+administrative-reference discrepancy pointing to Yavarí160403. Historical
+boundaries need a future audit; the viewer does not correct or recertify it.
+
+100% assignment refers to available-source population, not geographic accuracy,
+complete census coverage, or data in every destination. Missing district counts
+across the four maps:1993=0/0/0/0;2007=1/1/3/5;2017=7/2/0/18;2025=0/0/0/0.
+Carmen Alto050104 is missing in2007 only. Missing does not mean zero residents.
+Series use proportional calendar spacing and break at missing observations.
+Annual district mean=sum(available population)/count(nonmissing districts).
+Median excludes missing. Rankings break population ties by ascending code.
+Search filters only the table and filtered export. Colors, rankings and totals
+remain national. The fixed panel color mean uses all non-null observations
+across four censuses; see the exact piecewise-log10 formula and RGB nodes above.
+No percentile clipping. Gray means no data. Cyan identifies selection.
+
+Display geometries use topology-preserving25m simplification in equal-area CEA,
+retaining every code, polygon part and ring. This never changes counts.
+Downloads retain unsimplified original geometry: original GPKG, GeoJSON EPSG4326
+with geographic attributes only. GPKG population attributes are not the panel.
+CSV codes are quoted six-character strings: import *_code columns as text.
+Population remains integer; missing values are empty. Automatic spreadsheet
+parsing may remove leading zeros. JPG files are unchanged approved v6 national
+maps, regardless of current zoom or selection.
+
+Privacy/licensing: only aggregate census rows and geography are included.
+No individual/household identifiers or credentials. No automatic external
+requests. MIT applies to original software, not census/cartographic sources.
+Source restrictions remain applicable. No publication is authorized.
+
+REVISIÓN03 / REVISION03 — INTERFAZ CLARA / LIGHT INTERFACE
+Fondos claros, paneles blancos y acentos carmín en la interfaz. Paleta original
+del mapa y16JPGv6 restaurados; datos y escala intactos. Textos ES/EN reservan
+igual altura para que el mapa conserve tamaño, encuadre y zoom. Bottom10 sigue
+sin barras subpíxel. Light interface with white panels and carmine controls;
+original map palette and C01v6 JPGs restored. Bilingual notes reserve equal
+height, preserving map size and zoom. Bottom10 has no subpixel bars.
+Prueba actual / Current test: validate_light_revision.py.
+
+REVISIÓN04 / REVISION04
+El recuadro cuadrado sigue la selección desde mapa, ranking y tabla.
+Discusión y Fuentes están disponibles en la navegación, en ES/EN.
+Bibliografía: downloads/references.bib; catálogo: downloads/references_catalog.json.
+Square selection works from map, ranking and table. Discussion and Sources
+are available from navigation in ES/EN, with a local source catalog and BibTeX.
+Institutional links require a deliberate click; no automatic web requests.

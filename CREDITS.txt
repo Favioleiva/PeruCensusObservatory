@@ -1,0 +1,42 @@
+Perú Observatory / Observatorio de Perú
+Author / Autor: Favio Leiva, 2026.
+
+Original local HTML/CSS/JavaScript implementation for Peru Contract02.
+Design and interaction reference: Bolivia Observatory, Contract10 integrated
+viewer and population panels, by Favio Leiva. Its MIT notice is retained in
+downloads/LICENSE_MIT.txt. No Bolivian census data or map geometry is included.
+
+Population, maps and color parameters: frozen, human-accepted Peru Contract01.
+Data provenance and limitations: downloads/METHODS.txt, map_catalog.csv and
+metadata.json. Source hashes: downloads/source_manifest.json.
+1993/2007/2017: aggregate personal-record sources.2025: Redatam tabulations.
+Map references: Peru1793, censoDistritos2007, censoDistritos2017 and
+Censo2025popFinalFixed; source versions and metadata discrepancies are preserved.
+
+The code's MIT license does not override cartographic/census source restrictions,
+including the SIGMINAM internal-use notice on the2007 map. No authority to
+publish or redistribute those sources is inferred. Local use only in this delivery.
+
+La licencia MIT del código no sustituye las restricciones de las fuentes
+cartográficas/censales, incluido el aviso SIGMINAM de uso interno del mapa2007.
+Esta entrega local no implica autorización de publicación o redistribución.
+
+The Peru illustration is derived from the accepted1993 geometry. No downloaded
+photography, web fonts, external tiles, third-party CDN or tracking code.
+
+REVISIÓN03 / REVISION03 — INTERFAZ CLARA / LIGHT INTERFACE
+Fondos claros, paneles blancos y acentos carmín en la interfaz. Paleta original
+del mapa y16JPGv6 restaurados; datos y escala intactos. Textos ES/EN reservan
+igual altura para que el mapa conserve tamaño, encuadre y zoom. Bottom10 sigue
+sin barras subpíxel. Light interface with white panels and carmine controls;
+original map palette and C01v6 JPGs restored. Bilingual notes reserve equal
+height, preserving map size and zoom. Bottom10 has no subpixel bars.
+Prueba actual / Current test: validate_light_revision.py.
+
+REVISIÓN04 / REVISION04
+El recuadro cuadrado sigue la selección desde mapa, ranking y tabla.
+Discusión y Fuentes están disponibles en la navegación, en ES/EN.
+Bibliografía: downloads/references.bib; catálogo: downloads/references_catalog.json.
+Square selection works from map, ranking and table. Discussion and Sources
+are available from navigation in ES/EN, with a local source catalog and BibTeX.
+Institutional links require a deliberate click; no automatic web requests.

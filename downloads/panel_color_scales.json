@@ -1,0 +1,90 @@
+[
+  {
+    "target_architecture": 1993,
+    "census_years": [
+      1993,
+      2007,
+      2017,
+      2025
+    ],
+    "observed_district_census_rows": 7164,
+    "missing_excluded": 8,
+    "minimum_population": 36.0,
+    "arithmetic_mean_population": 15565.432300390843,
+    "maximum_population": 1124772.0,
+    "log10_minimum": 1.5563025007672873,
+    "log10_mean_population": 4.192161186892425,
+    "log10_maximum": 6.05106449651212,
+    "color_positions": [
+      0,
+      0.5,
+      1
+    ]
+  },
+  {
+    "target_architecture": 2007,
+    "census_years": [
+      1993,
+      2007,
+      2017,
+      2025
+    ],
+    "observed_district_census_rows": 7333,
+    "missing_excluded": 3,
+    "minimum_population": 95.0,
+    "arithmetic_mean_population": 15206.703531978726,
+    "maximum_population": 1124772.0,
+    "log10_minimum": 1.9777236052888478,
+    "log10_mean_population": 4.182035079073808,
+    "log10_maximum": 6.05106449651212,
+    "color_positions": [
+      0,
+      0.5,
+      1
+    ]
+  },
+  {
+    "target_architecture": 2017,
+    "census_years": [
+      1993,
+      2007,
+      2017,
+      2025
+    ],
+    "observed_district_census_rows": 7493,
+    "missing_excluded": 3,
+    "minimum_population": 35.0,
+    "arithmetic_mean_population": 14881.990791405311,
+    "maximum_population": 1124772.0,
+    "log10_minimum": 1.5440680443502757,
+    "log10_mean_population": 4.172661031471318,
+    "log10_maximum": 6.05106449651212,
+    "color_positions": [
+      0,
+      0.5,
+      1
+    ]
+  },
+  {
+    "target_architecture": 2025,
+    "census_years": [
+      1993,
+      2007,
+      2017,
+      2025
+    ],
+    "observed_district_census_rows": 7545,
+    "missing_excluded": 23,
+    "minimum_population": 16.0,
+    "arithmetic_mean_population": 14779.424387011266,
+    "maximum_population": 1124772.0,
+    "log10_minimum": 1.2041199826559248,
+    "log10_mean_population": 4.16965751995781,
+    "log10_maximum": 6.05106449651212,
+    "color_positions": [
+      0,
+      0.5,
+      1
+    ]
+  }
+]
