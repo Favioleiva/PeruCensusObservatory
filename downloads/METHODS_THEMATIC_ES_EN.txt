@@ -1,0 +1,32 @@
+PERU CENSUS OBSERVATORY — CONTRACT 03: THEMATIC CENSUS PANEL & DASHBOARD
+METHODOLOGY & PROVENANCE (ES / EN)
+================================================================================
+
+[ESPAÑOL]
+1. Alcance y unidad analítica
+Este panel temático integra 162 indicadores censales distritales (140 del núcleo común Bolivia–Perú y 22 extensiones peruanas) sobre las cuatro arquitecturas distritales aceptadas del Contrato 01 (mapas 1993: 1 793; 2007: 1 834; 2017: 1 874; 2025: 1 892 distritos).
+La unidad analítica principal es la persona. Las características de hogar y vivienda se atribuyen a sus residentes elegibles en viviendas particulares ocupadas presentes; las viviendas sin residentes no aportan personas. Los indicadores de fecundidad suman hijos nacidos vivos o sobrevivientes declarados por mujeres elegibles (unidad: hijos).
+
+2. Regla de ponderación y consistencia con C01
+Todos los conteos y porcentajes principales se calculan sin factores de expansión, garantizando consistencia exacta con el panel de población aceptado de C01 (22 010 688 en 1993; 27 412 157 en 2007; 29 381 884 en 2017; 32 706 028 en 2025). El campo factor_pond de 2017 se audita y conserva en los microdatos privados locales, pero no se aplica silenciosamente.
+
+3. Traducción territorial y agregados
+Las asignaciones geográficas finales de C01 (PERSON_DICTIONARIES_CURRENT.json) se aplican directamente a nivel persona para 1993, 2007 y 2017, y mediante administrative_crosswalk_2025.parquet sobre las 1 893 unidades fuente de 2025. Nunca se reparten totales agregados del mapa 1993 para simular divisiones posteriores.
+Las tasas y porcentajes distritales, provinciales, departamentales y nacionales se calculan siempre como 100 * suma(numerador) / suma(denominador compatible), nunca promediando tasas distritales. Cuando el denominador es cero o no válido, el resultado es NA; cuando el numerador es 0 y el denominador es positivo, el resultado es 0.
+
+4. Escalas de color y diseño
+El indicador de población (pop_total) conserva exactamente la escala log10 v6, leyenda y los 16 mapas JPG aceptados en C01/C02. Para los nuevos indicadores temáticos:
+- Conteos no negativos: escala log1p por tramos con mínimo, media aritmética del panel y máximo en 0 / 0.5 / 1 (admitiendo cero real).
+- Porcentajes y razones: dominio empírico lineal por tramos con mínimo, media aritmética del panel y máximo en 0 / 0.5 / 1 (sin recortar valores y con unidad explícita).
+Todas las escalas son fijas entre años para cada combinación indicador/mapa/medida y se documentan en assets/indicator_scales.json.
+
+[ENGLISH]
+1. Scope and Analytical Unit
+This thematic panel integrates 162 district-level census indicators (140 Bolivia–Peru Common Core and 22 Peruvian Extensions) across the four accepted territorial architectures from Contract 01 (1993: 1,793; 2007: 1,834; 2017: 1,874; 2025: 1,892 districts).
+The primary analytical unit is the person. Household and dwelling attributes are assigned to eligible residents in occupied private dwellings; unoccupied dwellings contribute zero persons. Fertility indicators sum children ever born or surviving reported by eligible women (unit: children).
+
+2. Weighting and C01 Consistency
+All headline counts and rates are unweighted, ensuring exact consistency with the accepted C01 population panel (22,010,688 in 1993; 27,412,157 in 2007; 29,381,884 in 2017; 32,706,028 in 2025). The 2017 factor_pond field is audited and preserved in local private microdata but not silently applied.
+
+3. Territorial Translation and Rollups
+Final C01 geographic dictionaries (PERSON_DICTIONARIES_CURRENT.json) are applied directly at the person level for 1993, 2007, and 2017, and via administrative_crosswalk_2025.parquet to the 1,893 source districts in 2025. All district, province, department, and national rates are computed from summed numerators and denominators (never by averaging district rates).

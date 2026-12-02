@@ -1,0 +1,21 @@
+COMPARABILITY AND LIMITATIONS (ES / EN)
+================================================================================
+
+[ESPAÑOL]
+1. Lengua materna vs habla actual: Los censos peruanos (1993, 2007, 2017 y 2025) preguntan por el idioma o lengua con la que aprendió a hablar (lengua materna), equivalente al módulo B03 de Bolivia y NO al módulo P04 de habla actual. Además, en 1993 la pregunta aplica a población de 5+ años, mientras que en 2007, 2017 y 2025 aplica a 3+ años.
+2. Combustible de cocina (H02): En 2007 se preguntó por el combustible principal (respuesta única); en 2017 se registró como respuesta múltiple (c3_p1_1..c3_p1_8), por lo que en 2017 las categorías no son mutuamente excluyentes ni deben sumarse para obtener 100%.
+3. Discapacidad (P18): En 1993 y 2017 existe registro individual de discapacidad (con cambio conceptual hacia dificultades permanentes del Grupo de Washington en 2017); en 2007 solo se preguntó a nivel de hogar (H041..H046). Por ello ambos conceptos se presentan como indicadores separados.
+4. Autoidentificación étnica (P17): Levantada en 2017 (población de 12+ años) y en los tabulados 2025 (población total de todas las edades, 32 706 028). El denominador se ajusta explícitamente por onda (pop_12plus en 2017; pop_total en 2025).
+5. Material de techos (V04): Observado en 1993 y 2017; no fue preguntado en el cuestionario del CPV 2007 (NA estructural).
+6. Carmen Alto (050104): No censado en 2007 por impedimento operativo documentado por el INEI; se conserva NA únicamente en 2007.
+7. Panel previo peruano (Contract 22): Las diferencias con el panel previo de 1 792 distritos se explican por la inclusión de Carmen Alto (1 793 distritos en mapa 1993), la no aplicación de factor_pond en 2017 y el uso de asignaciones geográficas a nivel persona de C01.
+8. Enlaces territoriales heredados: Se preservan intactos los diccionarios aceptados de C01 (incluidas las inferencias documentadas de pluralidad rural 2017, predominio territorial 2025, Sangani/Perené y la nota histórica sobre Santa Rosa).
+
+[ENGLISH]
+1. Mother tongue vs current speaking: Peruvian censuses ask for mother tongue (language learned to speak), matching Bolivia B03 rather than P04 (current speaking). Cutoff is age 5+ in 1993 vs 3+ in 2007/2017/2025.
+2. Cooking fuel (H02): Single-response main fuel in 2007 vs multiple-response in 2017 (categories do not sum to 100% in 2017).
+3. Disability (P18): Individual-level in 1993 and 2017 (with Washington Group shift in 2017) vs household-level only in 2007; kept as distinct indicators.
+4. Ethnic self-identification (P17): Age 12+ in 2017 vs all-ages tabulation (32,706,028) in 2025; denominators match each wave's observed universe.
+5. Roof material (V04): Observed in 1993 and 2017; structurally not asked in 2007.
+6. Carmen Alto (050104): Not enumerated in 2007 only (NA retained).
+7. Reconciliation with prior Peru panel (Contract 22): Differences reflect 1,793 vs 1,792 districts, unweighted 2017 counts vs factor_pond expansion, and C01 person-level geography.
