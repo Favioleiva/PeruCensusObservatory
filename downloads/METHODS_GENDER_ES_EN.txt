@@ -1,0 +1,19 @@
+PERU GENDER CENSUS OBSERVATORY — CONTRACT 04 METHODOLOGY (ES / EN)
+================================================================================
+
+[ESPAÑOL]
+1. Desagregación por sexo (Total | Hombres | Mujeres):
+- Censos 1993, 2007 y 2017: agregación directa desde los microdatos armonizados locales del Contrato 03 (22 010 688 / 27 412 157 / 29 381 884 personas; 100% con sexo clasificado, 0 registros sin sexo) enlazados 1:1 con los diccionarios geográficos congelados del Contrato 01 en las 4 arquitecturas (1993, 2007, 2017, 2025).
+- Censo 2025: tabulados oficiales REDATAM auditados por sexo (EdadxesSexo.xlsx, Sabeleeryecribir15+Mujeres.xlsx, LogroEducativoRedatamMujeres.xlsx, AutoidentificacionetnicaMujeres.xlsx y LenguasMujeres.xlsx) conciliados al 100% en 1 893 distritos contra los totales nacionales (Hombres = Total - Mujeres, 0 negativos), cubriendo el 100% de los indicadores 2025 del Observatorio.
+- Indicadores exclusivos de mujeres (fecundidad, mujeres 15–49, mujeres inactivas no estudiantes) muestran NA estructural para Hombres. Indicadores de composición por sexo (pop_male, pop_female) se definen solo en Total.
+- Conservación exacta: Hombres + Mujeres == Total en numeradores y denominadores para todos los indicadores desagregados.
+
+2. Auditoría de huecos en la geometría 2025 (solo lectura):
+- 1993: 0 NA; 2007: 5 NA (Carmen Alto no censado + 4 distritos post-2007 sin puntos CCPP 2007); 2017: 18 NA (18 distritos creados después de 2017 sin clave COD_CCPP en CPV2017_POB.sav); 2025: 0 NA. Sin imputación ni alteración de C01–C03.
+
+[ENGLISH]
+1. Sex Disaggregation (Total | Men | Women):
+- 1993, 2007, and 2017 censuses: aggregated directly from frozen Contract 03 harmonized person microdata (22,010,688 / 27,412,157 / 29,381,884 persons; 100% classified sex) joined 1:1 with Contract 01 geographic dictionaries across all 4 architectures (1993, 2007, 2017, 2025).
+- 2025 census: audited sex-disaggregated REDATAM tabulations (EdadxesSexo.xlsx, Sabeleeryecribir15+Mujeres.xlsx, LogroEducativoRedatamMujeres.xlsx, AutoidentificacionetnicaMujeres.xlsx, and LenguasMujeres.xlsx) reconciled 100% across all 1,893 districts (Men = Total - Women, 0 negatives), covering 100% of 2025 Observatory indicators.
+- Female-only indicators (fertility, women 15–49, female inactive non-students) remain structural NA for Men. Sex-composition indicators (pop_male, pop_female) are defined on Total only.
+- Exact conservation: Men + Women == Total for numerators and denominators across all disaggregated indicators.

@@ -27,21 +27,23 @@ header{background:#FFFFFF}.brand-sub{color:#C8102E}button,.button,select,input{b
 @media(max-width:760px){nav{flex-wrap:wrap;justify-content:flex-start;gap:4px 17px}.discussion-grid{grid-template-columns:1fr;gap:14px}.discussion-grid article{padding:17px}.context-dialog h2{font-size:24px}.context-dialog p{font-size:14px}}
 
 
-/* Contract 03: minimal thematic selector bar preserving C02 light arts & carmine accents */
-.theme-bar{display:flex;align-items:center;gap:10px;padding:5px 10px;background:#F5F7FA;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;flex-shrink:0;flex-wrap:wrap}
+/* Contract 03/04: minimal thematic + sex selector bar preserving C02 light arts & carmine accents */
+.theme-bar{display:flex;align-items:center;gap:8px;padding:5px 10px;background:#F5F7FA;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;flex-shrink:0;flex-wrap:wrap}
 .theme-bar .tb-field{display:flex;align-items:center;gap:5px;min-width:0}
 .theme-bar label{font-size:11px;color:var(--muted);white-space:nowrap;margin:0}
-.theme-bar select{font-size:12px;padding:4px 26px 4px 8px;min-height:32px;max-width:255px}
-.mode-buttons{display:flex;gap:4px}
-.mode-buttons button{font-size:11px;padding:4px 9px;min-height:32px;min-width:44px;border-radius:5px}
+.theme-bar select{font-size:12px;padding:4px 24px 4px 8px;min-height:32px;max-width:230px}
+.mode-buttons{display:flex;gap:3px}
+.mode-buttons button{font-size:11px;padding:4px 8px;min-height:32px;min-width:40px;border-radius:5px}
 .mode-buttons button[aria-pressed=true]{background:#C8102E;color:#FFFFFF;border-color:#C8102E}
-.mode-buttons button:disabled{opacity:.42;cursor:not-allowed;background:#F5F7FA;color:var(--muted)}
-.ind-badge{font-size:10px;color:var(--muted);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.mode-buttons button:disabled{opacity:.40;cursor:not-allowed;background:#F5F7FA;color:var(--muted)}
+.sex-buttons{border-left:1px solid var(--line);padding-left:8px;margin-left:2px}
+.sex-buttons button{min-width:56px;font-weight:600}
+.ind-badge{font-size:10px;color:var(--muted);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .selectors{height:54px;border-radius:0 0 8px 8px}
 .map-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .map-heading h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .map-heading-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .panel-jpg-btn{font-size:12px;min-height:28px;padding:3px 9px;border:1px solid #C8102E;color:#C8102E;background:#FFFFFF;border-radius:5px;cursor:pointer;white-space:nowrap;font-weight:600}
 .panel-jpg-btn:hover{background:#C8102E;color:#FFFFFF}
-@media(max-width:1099px){.theme-bar{gap:6px}.theme-bar select{max-width:100%}.ind-badge{margin-left:0;max-width:100%}}
+@media(max-width:1099px){.theme-bar{gap:6px}.theme-bar select{max-width:100%}.sex-buttons{border-left:0;padding-left:0;margin-left:0}.ind-badge{margin-left:0;max-width:100%}}
 @media(max-width:650px){.theme-bar{padding:7px}.theme-bar .tb-field{width:100%;justify-content:space-between}.theme-bar select{width:68%;min-height:44px}.mode-buttons button{min-height:44px}}

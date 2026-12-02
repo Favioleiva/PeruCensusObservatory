@@ -1,0 +1,49 @@
+indicator_id,module_id,label_es,label_en,code_2007,code_2017_c5_p11,code_2025_s5_p16,available_years,total_2007,male_2007,female_2007,total_2017,male_2017,female_2017,total_2025,male_2025,female_2025,note_es,note_en
+lang_mother_sign_language,P04,Lengua de señas peruanas,Peruvian Sign Language,NA,13,S5_P16_9,"2017,2025",,,,10447.0,5696.0,4751.0,9709,5390,4319,Disponible en 2017 (c5_p11=13) y 2025 (S5_P16_9); NA estructural en 1993/2007.,Available in 2017 (c5_p11=13) and 2025 (S5_P16_9); structural NA in 1993/2007.
+lang_mother_no_hear_speak,P04,No escucha / no habla,Does not hear / speak,P09=7,14,S5_P16_10,"2007,2017,2025",30019.0,15988.0,14031.0,25763.0,14041.0,11722.0,26657,15074,11583,"2007 (P09=7 Es sordomudo), 2017 (c5_p11=14) y 2025 (S5_P16_10); NA estructural en 1993.","2007 (P09=7), 2017 (c5_p11=14), and 2025 (S5_P16_10); structural NA in 1993."
+lang_indig_awajun,P04B,Awajún / Aguaruna,Awajún / Aguaruna,P09=4+P09O,4,S5_P16_4,"2007,2017,2025",49412.0,25253.0,24159.0,56584.0,27979.0,28605.0,114730,56962,57768,,
+lang_indig_shipibo_konibo,P04B,Shipibo - Konibo,Shipibo - Konibo,P09=4+P09O,5,S5_P16_5,"2007,2017,2025",22477.0,11581.0,10896.0,34152.0,17004.0,17148.0,45040,22615,22425,,
+lang_indig_shawi,P04B,Shawi (Chayahuita),Shawi (Chayahuita),P09=4+P09O,6,S5_P16_11,"2007,2017,2025",14410.0,7432.0,6978.0,17241.0,8497.0,8744.0,33409,16478,16931,,
+lang_indig_wampis,P04B,Wampis,Wampis,P09=4+P09O,15,S5_P16_14,"2007,2017,2025",8240.0,3971.0,4269.0,3569.0,1790.0,1779.0,17701,8734,8967,,
+lang_indig_matsigenka,P04B,Matsigenka (Machiguenga),Matsigenka (Machiguenga),P09=4+P09O,7,S5_P16_12,"2007,2017,2025",8496.0,4284.0,4212.0,6629.0,3232.0,3397.0,15008,7338,7670,En 2025 INEI separó Matsigenka Montetokunirira (S5_P16_44).,In 2025 INEI separated Matsigenka Montetokunirira (S5_P16_44).
+lang_indig_asheninka,P04B,Ashéninka,Ashéninka,P09=4+P09O,NA,S5_P16_43,"2007,2025",69.0,37.0,32.0,,,,14504,7366,7138,Separada de Asháninka en 2025 (S5_P16_43); NA estructural en 2017 (agrupada en Asháninka/otra).,Separated from Asháninka in 2025 (S5_P16_43); structural NA in 2017.
+lang_indig_achuar,P04B,Achuar,Achuar,P09=4+P09O,8,S5_P16_13,"2007,2017,2025",5770.0,2936.0,2834.0,3809.0,1982.0,1827.0,13604,6747,6857,,
+lang_indig_nomatsigenga,P04B,Nomatsigenga,Nomatsigenga,P09=4+P09O,17,S5_P16_15,"2007,2017,2025",5254.0,2646.0,2608.0,3895.0,1982.0,1913.0,10504,5222,5282,,
+lang_indig_kandozi_chapra,P04B,Kandozi - Chapra,Kandozi - Chapra,P09=4+P09O,22,S5_P16_20,"2007,2017,2025",2100.0,1035.0,1065.0,877.0,428.0,449.0,7105,3500,3605,,
+lang_indig_ticuna,P04B,Ticuna (Tikuna),Ticuna (Tikuna),P09=4+P09O,18,S5_P16_16,"2007,2017,2025",3420.0,1750.0,1670.0,4290.0,2144.0,2146.0,7056,3438,3618,,
+lang_indig_urarina,P04B,Urarina,Urarina,P09=4+P09O,19,S5_P16_17,"2007,2017,2025",2432.0,1276.0,1156.0,1301.0,685.0,616.0,6864,3396,3468,,
+lang_indig_yine,P04B,Yine (Piro),Yine (Piro),P09=4+P09O,20,S5_P16_18,"2007,2017,2025",2256.0,1151.0,1105.0,2680.0,1294.0,1386.0,4612,2290,2322,,
+lang_indig_yanesha,P04B,Yanesha (Amuesha),Yanesha (Amuesha),P09=4+P09O,21,S5_P16_19,"2007,2017,2025",1958.0,1074.0,884.0,1142.0,593.0,549.0,3250,1670,1580,,
+lang_indig_kakataibo,P04B,Kakataibo (Cashibo),Kakataibo (Cashibo),P09=4+P09O,23,S5_P16_21,"2007,2017,2025",1123.0,594.0,529.0,1553.0,773.0,780.0,2687,1306,1381,,
+lang_indig_kukama_kukamiria,P04B,Kukama Kukamiria,Kukama Kukamiria,P09=4+P09O,25,S5_P16_23,"2007,2017,2025",350.0,196.0,154.0,1185.0,659.0,526.0,2298,1307,991,,
+lang_indig_matses,P04B,Matsés (Matsén / Mayoruna),Matsés (Matsén / Mayoruna),P09=4+P09O,24,S5_P16_22,"2007,2017,2025",1252.0,596.0,656.0,1366.0,666.0,700.0,2269,1132,1137,,
+lang_indig_yagua,P04B,Yagua,Yagua,P09=4+P09O,26,S5_P16_24,"2007,2017,2025",595.0,329.0,266.0,712.0,393.0,319.0,1986,1120,866,,
+lang_indig_cashinahua,P04B,Cashinahua,Cashinahua,P09=4+P09O,43,S5_P16_40,"2007,2017,2025",895.0,469.0,426.0,1074.0,547.0,527.0,1123,563,560,,
+lang_indig_matsigenka_montetokunirira,P04B,Matsigenka Montetokunirira,Matsigenka Montetokunirira,P09=4+P09O,NA,S5_P16_44,"2007,2025",88.0,49.0,39.0,,,,934,453,481,Separada de Matsigenka en 2025 (S5_P16_44); NA estructural en 2017.,Separated from Matsigenka in 2025 (S5_P16_44); structural NA in 2017.
+lang_indig_murui_muinani,P04B,Murui - Muinani (Huitoto),Murui - Muinani (Huitoto),P09=4+P09O,31,S5_P16_29,"2007,2017,2025",339.0,190.0,149.0,416.0,209.0,207.0,884,451,433,,
+lang_indig_secoya,P04B,Secoya,Secoya,P09=4+P09O,27,S5_P16_25,"2007,2017,2025",328.0,178.0,150.0,638.0,316.0,322.0,823,410,413,,
+lang_indig_sharanahua,P04B,Sharanahua,Sharanahua,P09=4+P09O,40,S5_P16_37,"2007,2017,2025",426.0,222.0,204.0,573.0,280.0,293.0,780,363,417,,
+lang_indig_bora,P04B,Bora,Bora,P09=4+P09O,NA,S5_P16_46,"2007,2025",242.0,123.0,119.0,,,,752,391,361,Codificada individualmente en 2025 (S5_P16_46) y texto libre 2007; NA estructural en 2017 (en otra originaria).,Individually coded in 2025 (S5_P16_46) and 2007 free-text; structural NA in 2017.
+lang_indig_kakinte,P04B,Kakinte,Kakinte,P09=4+P09O,32,S5_P16_30,"2007,2017,2025",380.0,181.0,199.0,273.0,135.0,138.0,737,372,365,,
+lang_indig_harakbut,P04B,Harakbut (Amarakaeri),Harakbut (Amarakaeri),P09=4+P09O,28,S5_P16_26,"2007,2017,2025",675.0,368.0,307.0,664.0,348.0,316.0,732,379,353,,
+lang_indig_ikitu,P04B,Ikitu (Iquito),Ikitu (Iquito),P09=4+P09O,NA,S5_P16_45,"2007,2025",6.0,4.0,2.0,,,,588,312,276,Codificada individualmente en 2025 (S5_P16_45) y texto libre 2007; NA estructural en 2017.,Individually coded in 2025 (S5_P16_45) and 2007 free-text; structural NA in 2017.
+lang_indig_ese_eja,P04B,Ese Eja,Ese Eja,P09=4+P09O,36,S5_P16_34,"2007,2017,2025",48.0,24.0,24.0,212.0,106.0,106.0,567,313,254,,
+lang_indig_jaqaru,P04B,Jaqaru,Jaqaru,P09=4+P09O,30,S5_P16_28,"2007,2017,2025",565.0,277.0,288.0,448.0,212.0,236.0,546,255,291,,
+lang_indig_yaminahua,P04B,Yaminahua,Yaminahua,P09=4+P09O,29,S5_P16_27,"2007,2017,2025",189.0,88.0,101.0,574.0,300.0,274.0,505,239,266,,
+lang_indig_amahuaca,P04B,Amahuaca,Amahuaca,P09=4+P09O,33,S5_P16_31,"2007,2017,2025",170.0,83.0,87.0,328.0,149.0,179.0,474,221,253,,
+lang_indig_madija,P04B,Madija (Culina),Madija (Culina),P09=4+P09O,NA,S5_P16_48,"2007,2025",424.0,202.0,222.0,,,,462,226,236,Codificada individualmente en 2025 (S5_P16_48) y texto libre 2007; NA estructural en 2017.,Individually coded in 2025 (S5_P16_48) and 2007 free-text; structural NA in 2017.
+lang_indig_arabela,P04B,Arabela,Arabela,NA,34,S5_P16_32,"2017,2025",0.0,0.0,0.0,118.0,57.0,61.0,256,135,121,,
+lang_indig_shiwilu,P04B,Shiwilu (Jebero),Shiwilu (Jebero),P09=4+P09O,42,S5_P16_39,"2007,2017,2025",43.0,18.0,25.0,53.0,32.0,21.0,200,96,104,,
+lang_indig_kapanawa,P04B,Kapanawa (Capanahua),Kapanawa (Capanahua),P09=4+P09O,37,S5_P16_35,"2007,2017,2025",21.0,11.0,10.0,117.0,62.0,55.0,169,91,78,,
+lang_indig_maijiki,P04B,Maijiki (Maijuna / Orejón),Maijiki (Maijuna / Orejón),P09=4+P09O,38,S5_P16_47,"2007,2017,2025",18.0,12.0,6.0,121.0,71.0,50.0,146,84,62,,
+lang_indig_kawki,P04B,Kawki (Cauqui),Kawki (Cauqui),P09=4+P09O,41,S5_P16_38,"2007,2017,2025",81.0,31.0,50.0,132.0,56.0,76.0,106,46,60,,
+lang_indig_ocaina,P04B,Ocaina,Ocaina,P09=4+P09O,39,S5_P16_36,"2007,2017,2025",49.0,27.0,22.0,44.0,23.0,21.0,92,42,50,,
+lang_indig_nahua,P04B,Nahua,Nahua,P09=4+P09O,35,S5_P16_33,"2007,2017,2025",250.0,132.0,118.0,232.0,118.0,114.0,79,40,39,,
+lang_indig_iskonawa,P04B,Iskonawa (Isconahua),Iskonawa (Isconahua),NA,44,S5_P16_41,"2017,2025",0.0,0.0,0.0,22.0,12.0,10.0,33,18,15,,
+lang_indig_chamikuro,P04B,Chamikuro,Chamikuro,NA,NA,S5_P16_49,2025,0.0,0.0,0.0,,,,32,18,14,Codificada individualmente en 2025 (S5_P16_49) y texto libre 2007; NA estructural en 2017.,Individually coded in 2025 (S5_P16_49) and 2007 free-text; structural NA in 2017.
+lang_indig_omagua,P04B,Omagua,Omagua,P09=4+P09O,45,S5_P16_42,"2007,2017,2025",1.0,1.0,0.0,3.0,2.0,1.0,16,8,8,,
+lang_indig_munichi,P04B,Munichi,Munichi,NA,NA,S5_P16_51,2025,0.0,0.0,0.0,,,,14,10,4,Codificada individualmente en 2025 (S5_P16_51) y texto libre 2007; NA estructural en 2017.,Individually coded in 2025 (S5_P16_51) and 2007 free-text; structural NA in 2017.
+lang_indig_taushiro,P04B,Taushiro,Taushiro,NA,NA,S5_P16_53,2025,0.0,0.0,0.0,,,,13,5,8,Codificada individualmente en 2025 (S5_P16_53) y texto libre 2007; NA estructural en 2017.,Individually coded in 2025 (S5_P16_53) and 2007 free-text; structural NA in 2017.
+lang_indig_inapari,P04B,Iñapari,Iñapari,NA,NA,S5_P16_50,2025,0.0,0.0,0.0,,,,7,6,1,Codificada individualmente en 2025 (S5_P16_50) y texto libre 2007; NA estructural en 2017.,Individually coded in 2025 (S5_P16_50) and 2007 free-text; structural NA in 2017.
+lang_indig_resigaro,P04B,Resígaro,Resígaro,NA,NA,S5_P16_52,2025,0.0,0.0,0.0,,,,6,3,3,Codificada individualmente en 2025 (S5_P16_52) y texto libre 2007; NA estructural en 2017.,Individually coded in 2025 (S5_P16_52) and 2007 free-text; structural NA in 2017.
+lang_mother_other_native_residual,P04B,Otra lengua originaria (no especificada / residual),Other indigenous language (unspecified / residual),P09=4+P09O,9,S5_P16_6,"2007,2017,2025",39558.0,19591.0,19967.0,1060.0,602.0,458.0,279,161,118,2007: P09=4 con P09O en blanco o no clasificable; 2017: c5_p11=9; 2025: S5_P16_6.,2007: P09=4 with blank/unclassifiable P09O; 2017: c5_p11=9; 2025: S5_P16_6.

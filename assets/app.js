@@ -2,34 +2,44 @@
 (() => {
 const D=window.PERU_DATA,G=window.PERU_GEOMETRY,C=window.PERU_CATALOG,Y=D.years,$=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const IND_MAP=new Map(C.indicators.map(i=>[i.id,i]));
+const SEXES=['total','male','female'];
 const copy={
-es:{skip:'Ir al explorador',observatory:'Observatorio censal',explore:'Explorar',downloads:'Descargas',method:'Método y fuentes',heroEyebrow:'PERÚ / TERRITORIO Y CENSOS',heroTitle:'Cuatro censos.',compactTitle:'Un mismo mapa.',compactIntro:'Elige indicador, censo y geometría. Compara mapas, evolución y rankings en una sola vista.',openTable:'Buscar / Tabla',closeDialog:'Cerrar',population:'Población asignada',geometry:'Geometría distrital',census:'Año del censo',districts:'distritos en el mapa',jpg:'Descargar JPG',jpgPop:'Mapa de población · JPG',focus:'Enfocar',reset:'Restaurar',clear:'Limpiar',people:'Habitantes',maximum:'Máximo',minimum:'Mínimo',panelMean:'Media del panel',naKey:'Sin dato ≠ cero',mapCaption:'Escala fija para los cuatro censos de este mapa. La media aritmética del panel ocupa el centro amarillo; el logaritmo solo define el color. Cian: selección.',mapCaptionPct:'Escala lineal empírica por tramos fija para los censos de este mapa (mínimo–media del panel–máximo). Cian: selección.',mapCaptionRatio:'Escala lineal empírica por tramos fija para los censos de este mapa (mínimo–media del panel–máximo). Cian: selección.',mapCaptionCount:'Escala log1p por tramos fija para este indicador y mapa (mínimo–media del panel–máximo). Cian: selección.',available:'Con dato',missing:'Sin dato',annualMean:'Media distrital',median:'Mediana distrital',assigned:'100% asignado',assignmentNote:'de la población de fuentes disponibles. No mide precisión geográfica ni cobertura censal completa.',evolution:'Evolución en esta geometría',seriesNote:'Los intervalos corresponden a los años transcurridos. Los faltantes interrumpen la línea.',rankNote:'Empates: código ascendente. Sin datos excluidos.',top:'Mayor población · Top 10',bottom:'Menor población · Bottom 10',topVal:'Mayor valor · Top 10',bottomVal:'Menor valor · Bottom 10',allDistricts:'TODOS LOS DISTRITOS',table:'Explorar los datos',filteredCsv:'CSV filtrado · 4 censos',search:'Buscar por nombre, código, provincia o departamento',sort:'Ordenar por',code:'Código',district:'Distrito',province:'Provincia',department:'Departamento',previous:'Anterior',next:'Siguiente',downloadEyebrow:'DATOS PARA TU INVESTIGACIÓN',downloadsNote:'Archivos completos de la geometría elegida. Los códigos deben importarse como texto de seis dígitos.',longCsv:'CSV largo población · 4 censos',wideCsv:'CSV ancho población · 4 censos',gpkg:'Geometría original · GPKG',geojson:'Geometría completa · GeoJSON (4326)',consolidated:'Panel consolidado',provinceCsv:'Población provincial · CSV',departmentCsv:'Población departamental · CSV',jpgZip:'16 mapas JPG · ZIP',documentation:'Documentación',catalog:'Catálogo geográfico',metadata:'Metadatos',coverageMatrix:'Matriz de asignación',guide:'Guía de uso',credits:'Créditos y licencias',methodEyebrow:'LEER LOS DATOS CON CONTEXTO',sourcesTitle:'Qué estamos contando',sourcesText:'1993, 2007 y 2017: registros personales armonizados sin expansión. 2025: tabulados Redatam auditados (edad, lengua y etnicidad), no microdatos. Población total: 22 010 688, 27 412 157, 29 381 884 y 32 706 028.',missingText:'Sin dato no significa cero. Carmen Alto (050104) conserva el faltante de 2007. Los indicadores no levantados en un censo muestran NA estructural sin cambiar año ni geometría.',boundariesTitle:'Un mapa, cuatro observaciones',boundariesText:'El censo identifica cuándo se observó el indicador. La geometría identifica los límites sobre los que se presenta. Cambiar de mapa reinicia la selección.',inferenceText:'Se conservan las asignaciones aceptadas del Contrato 1 (PERSON_DICTIONARIES_CURRENT.json y crosswalk 2025). Las tasas se recalculan desde numeradores y denominadores aditivos, nunca promediando tasas distritales.',vintageTitle:'Versiones geográficas y límites conocidos',santaRosa:'Auditoría futura documentada: el enlace Santa Rosa 2025 al mapa 1993 apunta a Ramón Castilla (160401), mientras una referencia administrativa apunta a Yavarí (160403). Este visor conserva la asignación aceptada.',licenseNote:'La referencia 2007 conserva un aviso SIGMINAM de uso interno. Entrega local; las fuentes mantienen sus restricciones.',calculationTitle:'Cálculos, colores y archivos',calculationText:'Población conserva escala log10 v6. Nuevos conteos usan log1p por tramos (mín–media–máx); porcentajes y razones usan dominio empírico lineal por tramos (mín–media del panel–máx) fijo entre censos.',csvNote:'CSV: códigos de seis dígitos entre comillas, componentes aditivos (numerador/denominador), unidad, censo, mapa y estado.',screenNote:'Pantalla: simplificación topológica de 25 m preservada de C02.',baselineNote:'Fuente: entregas aceptadas C01/C02 y panel temático C03 (2026).',footer:'Observatorio censal del Perú. Edición local · 2026',map:'Mapa',censusShort:'Censo',national:'TOTAL NACIONAL DISPONIBLE',selected:'DISTRITO SELECCIONADO',sourcePeople:'Registros personales armonizados (sin expansión)',sourceTables:'Tabulados Redatam · No microdatos',rank:'Posición',of:'de',universe:'Estadísticas sobre distritos con dato; NA excluidos.',nationalNote:'Fuente censal disponible',total:'Total nacional',natRate:'Referencia nacional (N/D)',reference:'Media distrital anual',results:'resultados',page:'Página',selectedHidden:'La selección sigue activa aunque la búsqueda o página oculte su fila.',noSelection:'Sin distrito seleccionado.',selectedLabel:'Seleccionado',invalid:'La URL contiene parámetros no válidos. Se aplicaron valores válidos por defecto.',noResults:'No hay distritos que coincidan.',zoomIn:'Acercar mapa',zoomOut:'Alejar mapa',reverse:'Invertir orden',sortAsc:'Ascendente',sortDesc:'Descendente',chartLabel:'Serie temporal y referencia',nationalMeta:'Cuatro censos sobre una misma geometría',searchHint:'Ej.: Ayacucho, 050104, Junín',groupLabel:'Grupo',moduleLabel:'Tema',indicatorLabel:'Indicador',measureLabel:'Medida',groupAll:'Todos',groupCore:'Núcleo Bolivia–Perú',groupExt:'Extensión Perú',modeCount:'Conteo',modePct:'%',modeRatio:'Razón',noDataWave:'Indicador sin dato en este censo (ausencia estructural).',constScale:'Valor constante',noObs:'Sin datos',activeIndCsv:'Indicador activo · CSV',panelJpg:'Panel JPG',panelJpgFull:'Descargar panel de mapas · JPG'},
-en:{skip:'Skip to explorer',observatory:'Census observatory',explore:'Explore',downloads:'Downloads',method:'Methods & sources',heroEyebrow:'PERU / TERRITORY AND CENSUSES',heroTitle:'Four censuses.',compactTitle:'One common map.',compactIntro:'Choose indicator, census and boundaries. Compare maps, trends and rankings in one view.',openTable:'Search / Table',closeDialog:'Close',population:'Assigned population',geometry:'District boundaries',census:'Census year',districts:'districts on the map',jpg:'Download JPG',jpgPop:'Population map · JPG',focus:'Focus',reset:'Reset',clear:'Clear',people:'Residents',maximum:'Maximum',minimum:'Minimum',panelMean:'Panel mean',naKey:'No data ≠ zero',mapCaption:'Fixed scale across all four censuses on this map. The arithmetic panel mean is the yellow midpoint; logarithms affect color only. Cyan: selection.',mapCaptionPct:'Fixed empirical piecewise linear scale across censuses on this map (min–panel mean–max). Cyan: selection.',mapCaptionRatio:'Fixed empirical piecewise linear scale across censuses on this map (min–panel mean–max). Cyan: selection.',mapCaptionCount:'Fixed piecewise log1p scale for this indicator and map (min–panel mean–max). Cyan: selection.',available:'With data',missing:'No data',annualMean:'District mean',median:'District median',assigned:'100% assigned',assignmentNote:'of population in available sources. This does not measure geographic accuracy or complete census coverage.',evolution:'Change within these boundaries',seriesNote:'Spacing reflects elapsed years. Missing observations interrupt the line.',rankNote:'Ties: ascending district code. Missing data excluded.',top:'Largest population · Top 10',bottom:'Smallest population · Bottom 10',topVal:'Highest values · Top 10',bottomVal:'Lowest values · Bottom 10',allDistricts:'ALL DISTRICTS',table:'Explore the data',filteredCsv:'Filtered CSV · 4 censuses',search:'Search name, code, province or department',sort:'Sort by',code:'Code',district:'District',province:'Province',department:'Department',previous:'Previous',next:'Next',downloadEyebrow:'DATA FOR YOUR RESEARCH',downloadsNote:'Complete files for the chosen boundaries. Import district codes as six-character text.',longCsv:'Population long CSV · 4 censuses',wideCsv:'Population wide CSV · 4 censuses',gpkg:'Original geometry · GPKG',geojson:'Full geometry · GeoJSON (4326)',consolidated:'Consolidated panel',provinceCsv:'Province population · CSV',departmentCsv:'Department population · CSV',jpgZip:'16 JPG maps · ZIP',documentation:'Documentation',catalog:'Geographic catalog',metadata:'Metadata',coverageMatrix:'Assignment matrix',guide:'User guide',credits:'Credits & licenses',methodEyebrow:'READING DATA IN CONTEXT',sourcesTitle:'What we are counting',sourcesText:'1993, 2007 and 2017: unweighted harmonized person records. 2025: audited Redatam tabulations (age, language, ethnicity), not microdata. Total population: 22,010,688, 27,412,157, 29,381,884 and 32,706,028.',missingText:'No data does not mean zero. Carmen Alto (050104) retains its missing 2007 observation. Indicators not asked in a census show structural NA without silently changing year or map.',boundariesTitle:'One map, four observations',boundariesText:'The census year identifies when the indicator was observed. The map identifies the boundaries used to display it. Changing the map resets selection.',inferenceText:'Accepted Contract 1 assignments are preserved (PERSON_DICTIONARIES_CURRENT.json and 2025 crosswalk). Rates are computed from summed numerators and denominators, never by averaging district rates.',vintageTitle:'Geographic versions and known limitations',santaRosa:'Documented future audit: the Santa Rosa 2025 assignment to the 1993 map points to Ramón Castilla (160401), while an administrative reference points to Yavarí (160403). This viewer preserves the accepted assignment.',licenseNote:'The 2007 reference retains a SIGMINAM internal-use notice. Local delivery; source restrictions remain applicable.',calculationTitle:'Calculations, colors and files',calculationText:'Population retains exact v6 log10 scaling. New counts use piecewise log1p (min–mean–max); percentages and ratios use empirical piecewise linear scaling (min–panel mean–max) fixed across censuses.',csvNote:'CSV exports include quoted six-digit codes, numerator/denominator components, unit, census, map and status.',screenNote:'Display: 25m topology-preserving simplification preserved from C02.',baselineNote:'Source: accepted C01/C02 baselines and C03 thematic panel (2026).',footer:'Peru Census Observatory. Local edition · 2026',map:'Map',censusShort:'Census',national:'AVAILABLE NATIONAL TOTAL',selected:'SELECTED DISTRICT',sourcePeople:'Harmonized person records (unweighted)',sourceTables:'Redatam tabulations · Not microdata',rank:'Rank',of:'of',universe:'Statistics cover districts with data; NA excluded.',nationalNote:'Available census source',total:'National total',natRate:'National reference (N/D)',reference:'Annual district mean',results:'results',page:'Page',selectedHidden:'Selection remains active even when search or pagination hides its row.',noSelection:'No district selected.',selectedLabel:'Selected',invalid:'The URL contains invalid parameters. Valid defaults were applied.',noResults:'No matching districts.',zoomIn:'Zoom in',zoomOut:'Zoom out',reverse:'Reverse sort order',sortAsc:'Ascending',sortDesc:'Descending',chartLabel:'Time series and reference',nationalMeta:'Four censuses on a common geography',searchHint:'E.g. Ayacucho, 050104, Junín',groupLabel:'Group',moduleLabel:'Theme',indicatorLabel:'Indicator',measureLabel:'Measure',groupAll:'All',groupCore:'Bolivia–Peru Core',groupExt:'Peru Extension',modeCount:'Count',modePct:'%',modeRatio:'Ratio',noDataWave:'Indicator not available in this census (structural absence).',constScale:'Constant value',noObs:'No data',activeIndCsv:'Active indicator · CSV',panelJpg:'Panel JPG',panelJpgFull:'Download multi-census panel · JPG'}
+es:{skip:'Ir al explorador',observatory:'Observatorio censal y de género',explore:'Explorar',downloads:'Descargas',method:'Método y fuentes',heroEyebrow:'PERÚ / TERRITORIO, CENSOS Y GÉNERO',heroTitle:'Cuatro censos.',compactTitle:'Un mismo mapa.',compactIntro:'Elige indicador, sexo, censo y geometría. Compara mapas, evolución y rankings en una sola vista.',openTable:'Buscar / Tabla',closeDialog:'Cerrar',population:'Población asignada',geometry:'Geometría distrital',census:'Año del censo',districts:'distritos en el mapa',jpg:'Descargar JPG',jpgPop:'Mapa de población · JPG',focus:'Enfocar',reset:'Restaurar',clear:'Limpiar',people:'Habitantes',maximum:'Máximo',minimum:'Mínimo',panelMean:'Media del panel',naKey:'Sin dato ≠ cero',mapCaption:'Escala fija para los cuatro censos de este mapa. La media aritmética del panel ocupa el centro amarillo; el logaritmo solo define el color. Cian: selección.',mapCaptionPct:'Escala lineal empírica por tramos fija para los censos de este mapa (mínimo–media del panel–máximo). Cian: selección.',mapCaptionRatio:'Escala lineal empírica por tramos fija para los censos de este mapa (mínimo–media del panel–máximo). Cian: selección.',mapCaptionCount:'Escala log1p por tramos fija para este indicador, sexo y mapa (mínimo–media del panel–máximo). Cian: selección.',available:'Con dato',missing:'Sin dato',annualMean:'Media distrital',median:'Mediana distrital',assigned:'100% asignado',assignmentNote:'de la población de fuentes disponibles. No mide precisión geográfica ni cobertura censal completa.',evolution:'Evolución en esta geometría',seriesNote:'Los intervalos corresponden a los años transcurridos. Los faltantes interrumpen la línea.',rankNote:'Empates: código ascendente. Sin datos excluidos.',top:'Mayor población · Top 10',bottom:'Menor población · Bottom 10',topVal:'Mayor valor · Top 10',bottomVal:'Menor valor · Bottom 10',allDistricts:'TODOS LOS DISTRITOS',table:'Explorar los datos',filteredCsv:'CSV filtrado · 4 censos',search:'Buscar por nombre, código, provincia o departamento',sort:'Ordenar por',code:'Código',district:'Distrito',province:'Provincia',department:'Departamento',previous:'Anterior',next:'Siguiente',downloadEyebrow:'DATOS PARA TU INVESTIGACIÓN',downloadsNote:'Archivos completos de la geometría elegida. Los códigos deben importarse como texto de seis dígitos.',longCsv:'CSV largo población · 4 censos',wideCsv:'CSV ancho población · 4 censos',gpkg:'Geometría original · GPKG',geojson:'Geometría completa · GeoJSON (4326)',consolidated:'Panel consolidado',provinceCsv:'Población provincial · CSV',departmentCsv:'Población departamental · CSV',jpgZip:'16 mapas JPG · ZIP',documentation:'Documentación',catalog:'Catálogo geográfico',metadata:'Metadatos',coverageMatrix:'Matriz de asignación',guide:'Guía de uso',credits:'Créditos y licencias',methodEyebrow:'LEER LOS DATOS CON CONTEXTO',sourcesTitle:'Qué estamos contando',sourcesText:'1993, 2007 y 2017: registros personales armonizados sin expansión desagregados por sexo. 2025: tabulados Redatam auditados por sexo (edad, alfabetismo 15+, logro educativo 15+, lengua materna y etnicidad). Población total: 22 010 688, 27 412 157, 29 381 884 y 32 706 028.',missingText:'Sin dato no significa cero. Carmen Alto (050104) conserva el faltante de 2007. Los indicadores no levantados en un censo o sin desagregación por sexo muestran NA estructural sin cambiar año ni geometría.',boundariesTitle:'Un mapa, cuatro observaciones',boundariesText:'El censo identifica cuándo se observó el indicador. La geometría identifica los límites sobre los que se presenta. Cambiar de mapa reinicia la selección.',inferenceText:'Se conservan las asignaciones aceptadas del Contrato 1 (PERSON_DICTIONARIES_CURRENT.json y crosswalk 2025). Las tasas por sexo se recalculan desde numeradores y denominadores aditivos de cada sexo, nunca promediando tasas distritales.',vintageTitle:'Versiones geográficas y límites conocidos',santaRosa:'Auditoría futura documentada: el enlace Santa Rosa 2025 al mapa 1993 apunta a Ramón Castilla (160401), mientras una referencia administrativa apunta a Yavarí (160403). Este visor conserva la asignación aceptada.',licenseNote:'La referencia 2007 conserva un aviso SIGMINAM de uso interno. Entrega local; las fuentes mantienen sus restricciones.',calculationTitle:'Cálculos, colores y archivos',calculationText:'Población total conserva escala log10 v6; población por sexo usa log10 empírico por tramos; nuevos conteos usan log1p por tramos; porcentajes y razones usan dominio empírico lineal por tramos (mín–media del panel–máx) fijo entre censos por indicador, mapa y sexo.',csvNote:'CSV: códigos de seis dígitos entre comillas, estrato de sexo, componentes aditivos (numerador/denominador), unidad, censo y mapa.',screenNote:'Pantalla: simplificación topológica de 25 m preservada de C02.',baselineNote:'Fuente: entregas aceptadas C01/C02/C03 y Observatorio de Género C04 (2026).',footer:'Observatorio censal y de género del Perú. Edición local · 2026',map:'Mapa',censusShort:'Censo',national:'TOTAL NACIONAL DISPONIBLE',selected:'DISTRITO SELECCIONADO',sourcePeople:'Registros personales armonizados (sin expansión)',sourceTables:'Tabulados Redatam · No microdatos',rank:'Posición',of:'de',universe:'Estadísticas sobre distritos con dato; NA excluidos.',nationalNote:'Fuente censal disponible',total:'Total nacional',natRate:'Referencia nacional (N/D)',reference:'Media distrital anual',results:'resultados',page:'Página',selectedHidden:'La selección sigue activa aunque la búsqueda o página oculte su fila.',noSelection:'Sin distrito seleccionado.',selectedLabel:'Seleccionado',invalid:'La URL contiene parámetros no válidos. Se aplicaron valores válidos por defecto.',noResults:'No hay distritos que coincidan.',zoomIn:'Acercar mapa',zoomOut:'Alejar mapa',reverse:'Invertir orden',sortAsc:'Ascendente',sortDesc:'Descendente',chartLabel:'Serie temporal y referencia',nationalMeta:'Cuatro censos sobre una misma geometría',searchHint:'Ej.: Ayacucho, 050104, Junín',groupLabel:'Grupo',moduleLabel:'Tema',indicatorLabel:'Indicador',measureLabel:'Medida',sexLabel:'Sexo',groupAll:'Todos',groupCore:'Núcleo Bolivia–Perú',groupExt:'Extensión Perú',modeCount:'Conteo',modePct:'%',modeRatio:'Razón',sexTotal:'Total',sexMale:'Hombres',sexFemale:'Mujeres',noDataWave:'Indicador sin dato para este censo/sexo (ausencia estructural).',constScale:'Valor constante',noObs:'Sin datos',activeIndCsv:'Indicador activo · CSV',panelJpg:'Panel JPG',panelJpgFull:'Descargar panel de mapas · JPG',tipFemaleOnly:'Indicador exclusivo de población femenina (NA estructural para hombres).',tipSexComp:'Indicador de composición por sexo (solo Total). Usa Población total + Hombres/Mujeres.'},
+en:{skip:'Skip to explorer',observatory:'Census & gender observatory',explore:'Explore',downloads:'Downloads',method:'Methods & sources',heroEyebrow:'PERU / TERRITORY, CENSUSES & GENDER',heroTitle:'Four censuses.',compactTitle:'One common map.',compactIntro:'Choose indicator, sex, census and boundaries. Compare maps, trends and rankings in one view.',openTable:'Search / Table',closeDialog:'Close',population:'Assigned population',geometry:'District boundaries',census:'Census year',districts:'districts on the map',jpg:'Download JPG',jpgPop:'Population map · JPG',focus:'Focus',reset:'Reset',clear:'Clear',people:'Residents',maximum:'Maximum',minimum:'Minimum',panelMean:'Panel mean',naKey:'No data ≠ zero',mapCaption:'Fixed scale across all four censuses on this map. The arithmetic panel mean is the yellow midpoint; logarithms affect color only. Cyan: selection.',mapCaptionPct:'Fixed empirical piecewise linear scale across censuses on this map (min–panel mean–max). Cyan: selection.',mapCaptionRatio:'Fixed empirical piecewise linear scale across censuses on this map (min–panel mean–max). Cyan: selection.',mapCaptionCount:'Fixed piecewise log1p scale for this indicator, sex and map (min–panel mean–max). Cyan: selection.',available:'With data',missing:'No data',annualMean:'District mean',median:'District median',assigned:'100% assigned',assignmentNote:'of population in available sources. This does not measure geographic accuracy or complete census coverage.',evolution:'Change within these boundaries',seriesNote:'Spacing reflects elapsed years. Missing observations interrupt the line.',rankNote:'Ties: ascending district code. Missing data excluded.',top:'Largest population · Top 10',bottom:'Smallest population · Bottom 10',topVal:'Highest values · Top 10',bottomVal:'Lowest values · Bottom 10',allDistricts:'ALL DISTRICTS',table:'Explore the data',filteredCsv:'Filtered CSV · 4 censuses',search:'Search name, code, province or department',sort:'Sort by',code:'Code',district:'District',province:'Province',department:'Department',previous:'Previous',next:'Next',downloadEyebrow:'DATA FOR YOUR RESEARCH',downloadsNote:'Complete files for the chosen boundaries. Import district codes as six-character text.',longCsv:'Population long CSV · 4 censuses',wideCsv:'Population wide CSV · 4 censuses',gpkg:'Original geometry · GPKG',geojson:'Full geometry · GeoJSON (4326)',consolidated:'Consolidated panel',provinceCsv:'Province population · CSV',departmentCsv:'Department population · CSV',jpgZip:'16 JPG maps · ZIP',documentation:'Documentation',catalog:'Geographic catalog',metadata:'Metadata',coverageMatrix:'Assignment matrix',guide:'User guide',credits:'Credits & licenses',methodEyebrow:'READING DATA IN CONTEXT',sourcesTitle:'What we are counting',sourcesText:'1993, 2007 and 2017: unweighted harmonized person records disaggregated by sex. 2025: audited sex-disaggregated Redatam tabulations (age, 15+ literacy, 15+ educational attainment, mother tongue, and ethnicity). Total population: 22,010,688, 27,412,157, 29,381,884 and 32,706,028.',missingText:'No data does not mean zero. Carmen Alto (050104) retains its missing 2007 observation. Indicators not asked in a census or lacking sex splits show structural NA without changing year or map.',boundariesTitle:'One map, four observations',boundariesText:'The census year identifies when the indicator was observed. The map identifies the boundaries used to display it. Changing the map resets selection.',inferenceText:'Accepted Contract 1 assignments are preserved (PERSON_DICTIONARIES_CURRENT.json and 2025 crosswalk). Sex-specific rates are computed from summed sex-specific numerators and denominators, never by averaging district rates.',vintageTitle:'Geographic versions and known limitations',santaRosa:'Documented future audit: the Santa Rosa 2025 assignment to the 1993 map points to Ramón Castilla (160401), while an administrative reference points to Yavarí (160403). This viewer preserves the accepted assignment.',licenseNote:'The 2007 reference retains a SIGMINAM internal-use notice. Local delivery; source restrictions remain applicable.',calculationTitle:'Calculations, colors and files',calculationText:'Total population retains exact v6 log10 scaling; male/female population uses piecewise log10; other counts use piecewise log1p; percentages and ratios use empirical piecewise linear scaling (min–panel mean–max) fixed across waves per indicator, map and sex.',csvNote:'CSV exports include quoted six-digit codes, sex stratum, numerator/denominator components, unit, census and map.',screenNote:'Display: 25m topology-preserving simplification preserved from C02.',baselineNote:'Source: accepted C01/C02/C03 baselines and C04 Gender Observatory (2026).',footer:'Peru Census & Gender Observatory. Local edition · 2026',map:'Map',censusShort:'Census',national:'AVAILABLE NATIONAL TOTAL',selected:'SELECTED DISTRICT',sourcePeople:'Harmonized person records (unweighted)',sourceTables:'Redatam tabulations · Not microdata',rank:'Rank',of:'of',universe:'Statistics cover districts with data; NA excluded.',nationalNote:'Available census source',total:'National total',natRate:'National reference (N/D)',reference:'Annual district mean',results:'results',page:'Page',selectedHidden:'Selection remains active even when search or pagination hides its row.',noSelection:'No district selected.',selectedLabel:'Selected',invalid:'The URL contains invalid parameters. Valid defaults were applied.',noResults:'No matching districts.',zoomIn:'Zoom in',zoomOut:'Zoom out',reverse:'Reverse sort order',sortAsc:'Ascending',sortDesc:'Descending',chartLabel:'Time series and reference',nationalMeta:'Four censuses on a common geography',searchHint:'E.g. Ayacucho, 050104, Junín',groupLabel:'Group',moduleLabel:'Theme',indicatorLabel:'Indicator',measureLabel:'Measure',sexLabel:'Sex',groupAll:'All',groupCore:'Bolivia–Peru Core',groupExt:'Peru Extension',modeCount:'Count',modePct:'%',modeRatio:'Ratio',sexTotal:'Total',sexMale:'Men',sexFemale:'Women',noDataWave:'Indicator not available for this census/sex (structural absence).',constScale:'Constant value',noObs:'No data',activeIndCsv:'Active indicator · CSV',panelJpg:'Panel JPG',panelJpgFull:'Download multi-census panel · JPG',tipFemaleOnly:'Female-only indicator (structural NA for men).',tipSexComp:'Sex composition indicator (Total only). Use Total population + Men/Women.'}
 };
 const vintage={es:{1993:'1993 · 1 793 distritos. Referencia local Peru1793; la derivación original de límites históricos no fue certificada independientemente.',2007:'2007 · 1 834 distritos. La metadata dice INEI 2007, pero Bagua incluye fecha 25/04/2008. Aviso SIGMINAM de uso interno.',2017:'2017 · 1 874 distritos. Referencia local de 2017; el título QMD interno dice censoDistritos2007. Discrepancia conservada.',2025:'2025 · 1 892 distritos. Registro INEI 2025; los tabulados usan 1 893 unidades y documentación territorial del 15/07/2026.'},en:{1993:'1993 · 1,793 districts. Local Peru1793 reference; the original historical boundary derivation was not independently certified.',2007:'2007 · 1,834 districts. Metadata states INEI 2007, but Bagua includes April 25, 2008. SIGMINAM internal-use notice.',2017:'2017 · 1,874 districts. Local 2017 reference; the embedded QMD title states censoDistritos2007. Discrepancy preserved.',2025:'2025 · 1,892 districts. INEI 2025 registration; tabulations use 1,893 units with territorial documentation dated July 15, 2026.'}};
 
-let state={map:1993,year:2025,lang:'es',district:null,group:'all',module:'M00',indicator:'pop_total',measure:'count',search:'',sort:'code',desc:false,page:0};
-let invalid=false,view=null,ranked=[],filtered=[],paths=new Map(),drag=null,loadedMods=new Set();
+let state={map:1993,year:2025,lang:'es',district:null,group:'all',module:'M00',indicator:'pop_total',measure:'count',sex:'total',search:'',sort:'code',desc:false,page:0};
+let invalid=false,view=null,ranked=[],filtered=[],paths=new Map(),drag=null,loadedChunks=new Set();
 const t=k=>copy[state.lang][k]||k;
+const sexLabel=(s=state.sex,lang=state.lang)=>s==='male'?copy[lang].sexMale:(s==='female'?copy[lang].sexFemale:copy[lang].sexTotal);
 const fmt=(v,d=0)=>v==null?t('missing'):new Intl.NumberFormat(state.lang==='es'?'es-PE':'en-US',{maximumFractionDigits:d}).format(v);
 const fmtVal=(v,m=state.measure)=>{if(v==null)return t('missing');if(m==='pct')return fmt(v,1)+'%';if(m==='ratio')return fmt(v,2);return fmt(v,0);};
 const norm=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function loadModule(modId){
-  if(state.indicator==='pop_total'&&modId==='M00'&&!window.PERU_THEMES?.[modId])return Promise.resolve();
-  if(window.PERU_THEMES&&window.PERU_THEMES[modId])return Promise.resolve();
+function sexAllowed(meta,s){
+  if(s==='total')return true;
+  if(meta.gclass==='sex_composition_total_only')return false;
+  if(meta.gclass==='female_only')return s==='female';
+  return (meta.years_by_sex?.[s]?.length||0)>0;
+}
+
+function loadChunk(modId,sex){
+  if(state.indicator==='pop_total'&&sex==='total'&&modId==='M00'&&!window.PERU_THEMES?.['M00_total'])return Promise.resolve();
+  const key=`${modId}_${sex}`;
+  if(window.PERU_THEMES&&window.PERU_THEMES[key])return Promise.resolve();
   return new Promise((resolve,reject)=>{
     const s=document.createElement('script');
-    s.src=`assets/themes/mod_${modId}.js`;
-    s.onload=()=>{loadedMods.add(modId);resolve();};
-    s.onerror=()=>reject(new Error('Failed to load module '+modId));
+    s.src=`assets/themes/mod_${key}.js`;
+    s.onload=()=>{loadedChunks.add(key);resolve();};
+    s.onerror=()=>reject(new Error('Failed to load chunk '+key));
     document.head.appendChild(s);
   });
 }
 
 function getActiveIndicatorData(){
-  if(state.indicator==='pop_total'){
+  if(state.indicator==='pop_total'&&state.sex==='total'){
     const map=D.maps[state.map];
     return {
       isPop:true,
@@ -40,14 +50,15 @@ function getActiveIndicatorData(){
     };
   }
   const meta=IND_MAP.get(state.indicator);
-  const mod=window.PERU_THEMES?.[meta.module_id];
+  const key=`${meta.module_id}_${state.sex}`;
+  const mod=window.PERU_THEMES?.[key];
   const indData=mod?.indicators?.[state.indicator]?.maps?.[String(state.map)];
   const order=C.district_order[String(state.map)];
   const idxMap=new Map(order.map((c,i)=>[c,i]));
   const m=state.measure;
-  const sc=C.scales[state.indicator]?.[String(state.map)]?.[m]||{type:'empty',min:null,mid:null,max:null};
+  const sc=C.scales[state.indicator]?.[String(state.map)]?.[state.sex]?.[m]||{type:'empty',min:null,mid:null,max:null};
   return {
-    isPop:false,
+    isPop:state.indicator==='pop_total',
     getComp:(code,yi)=>{
       if(!indData||!indData.n[yi])return {n:null,d:null};
       const i=idxMap.get(code);
@@ -107,13 +118,20 @@ function readURL(){
   const meta=IND_MAP.get(ind);
   let measure=p.get('measure')??(ind==='pop_total'?'count':meta.default_mode);
   if(!meta.modes.includes(measure)){invalid=true;measure=meta.modes.includes('count')?'count':meta.modes[0];}
+  let sex=get('sex',SEXES,'total');
+  if(!sexAllowed(meta,sex)){invalid=true;sex='total';}
   let district=p.get('district');
   if(district!==null&&!Object.hasOwn(D.maps[map].districts,district)){invalid=true;district=null;}
-  return {map,year,lang,district,indicator:ind,module:meta.module_id,group:'all',measure};
+  return {map,year,lang,district,indicator:ind,module:meta.module_id,group:'all',measure,sex};
 }
 function url(push){
   const u=new URL(location.href);
-  const params={map:state.map,census:state.year,lang:state.lang,district:state.district,ind:state.indicator==='pop_total'?null:state.indicator,measure:state.indicator==='pop_total'?null:state.measure};
+  const params={
+    map:state.map,census:state.year,lang:state.lang,district:state.district,
+    ind:state.indicator==='pop_total'?null:state.indicator,
+    measure:state.indicator==='pop_total'?null:state.measure,
+    sex:state.sex==='total'?null:state.sex
+  };
   for(const [k,v] of Object.entries(params)){if(v===null)u.searchParams.delete(k);else u.searchParams.set(k,v);}
   history[push?'pushState':'replaceState'](null,'',u);
 }
@@ -123,9 +141,10 @@ async function transition(changes,push=true){
   const meta=IND_MAP.get(state.indicator);
   state.module=meta.module_id;
   if(!meta.modes.includes(state.measure))state.measure=meta.default_mode;
+  if(!sexAllowed(meta,state.sex))state.sex='total';
   if(state.map!==oldMap){Object.assign(state,{district:null,search:'',sort:'code',desc:false,page:0});view=null;$('search').value='';}
   invalid=false;
-  await loadModule(meta.module_id);
+  await loadChunk(meta.module_id,state.sex);
   url(push);
   render(state.map!==oldMap);
 }
@@ -165,15 +184,24 @@ function populateThemeControls(){
     const disTitle=ok?'':(lang==='es'?`Modo ${lbl} no definido para este indicador`:`${lbl} mode not defined for this indicator`);
     return `<button data-measure="${m}" aria-pressed="${state.measure===m}" ${ok?'':'disabled'} title="${esc(disTitle)}">${esc(lbl)}</button>`;
   }).join('');
+  $('sexButtons').innerHTML=[['total',t('sexTotal')],['male',t('sexMale')],['female',t('sexFemale')]].map(([s,lbl])=>{
+    const ok=sexAllowed(meta,s);
+    let disTitle='';
+    if(!ok){
+      disTitle=meta.gclass==='female_only'?t('tipFemaleOnly'):t('tipSexComp');
+    }
+    return `<button data-sex="${s}" aria-pressed="${state.sex===s}" ${ok?'':'disabled'} title="${esc(disTitle)}">${esc(lbl)}</button>`;
+  }).join('');
+  const yrsActive=meta.years_by_sex?.[state.sex]||meta.years;
   const grpTag=lang==='es'?meta.group_es:meta.group_en;
-  $('indicatorBadge').textContent=`${grpTag} · ${meta.years.join(' / ')}`;
-  $('indicatorBadge').title=meta.notes||$('indicatorBadge').textContent;
+  $('indicatorBadge').textContent=`${sexLabel()} · ${yrsActive.join(' / ')}`;
+  $('indicatorBadge').title=`${grpTag}${meta.notes?' · '+meta.notes:''}`;
 }
 
 function language(){
   for(const l of ['es','en'])if(window.PERU_CONTEXT?.[l])Object.assign(copy[l],window.PERU_CONTEXT[l]);
   document.documentElement.lang=state.lang;
-  document.title=state.lang==='es'?'Perú · Observatorio censal':'Peru · Census observatory';
+  document.title=state.lang==='es'?'Perú · Observatorio censal y de género':'Peru · Census & gender observatory';
   document.querySelectorAll('[data-i]').forEach(e=>{if(copy[state.lang][e.dataset.i])e.textContent=t(e.dataset.i);});
   $('geometry').innerHTML=Y.map(y=>`<option value="${y}">${t('map')} ${y} · ${fmt(D.maps[y].count)} ${t('district').toLowerCase()}s</option>`).join('');
   $('geometry').value=state.map;
@@ -192,14 +220,15 @@ function language(){
 }
 
 function reserveBilingualSpace(){
-  const idx=Y.indexOf(state.year),meta=IND_MAP.get(state.indicator),A=getActiveIndicatorData(),stats=A.getStats(idx),waveAvail=meta.years.includes(state.year);
+  const idx=Y.indexOf(state.year),meta=IND_MAP.get(state.indicator),A=getActiveIndicatorData(),stats=A.getStats(idx);
+  const yrsActive=meta.years_by_sex?.[state.sex]||meta.years,waveAvail=yrsActive.includes(state.year);
   const content=lang=>{
     const c=copy[lang],n=new Intl.NumberFormat(lang==='es'?'es-PE':'en-US').format(stats.avail);
-    const indLbl=lang==='es'?meta.label_es:meta.label_en;
-    const cap=state.indicator==='pop_total'?c.mapCaption:(state.measure==='pct'?c.mapCaptionPct:(state.measure==='ratio'?c.mapCaptionRatio:c.mapCaptionCount));
+    const indLbl=lang==='es'?meta.label_es:meta.label_en,sLbl=sexLabel(state.sex,lang);
+    const cap=state.indicator==='pop_total'&&state.sex==='total'?c.mapCaption:(state.measure==='pct'?c.mapCaptionPct:(state.measure==='ratio'?c.mapCaptionRatio:c.mapCaptionCount));
     const src=waveAvail
-      ?`${indLbl} · ${c.censusShort} ${state.year}: ${state.year===2025?c.sourceTables:c.sourcePeople}. ${c.map} ${state.map}.${meta.notes?' '+meta.notes:''}`
-      :`${indLbl} · ${c.censusShort} ${state.year}: ${c.noDataWave} (${c.map} ${state.map}).`;
+      ?`${indLbl} (${sLbl}) · ${c.censusShort} ${state.year}: ${state.year===2025?c.sourceTables:c.sourcePeople}. ${c.map} ${state.map}.${meta.notes?' '+meta.notes:''}`
+      :`${indLbl} (${sLbl}) · ${c.censusShort} ${state.year}: ${c.noDataWave} (${c.map} ${state.map}).`;
     return {
       '#sourceNote':src,
       '.map-caption':cap,
@@ -226,7 +255,7 @@ function render(newMap=false){
   language();
   const map=D.maps[state.map],idx=Y.indexOf(state.year),sel=state.district?map.districts[state.district]:null;
   const meta=IND_MAP.get(state.indicator),indLbl=state.lang==='es'?meta.label_es:meta.label_en,unitLbl=state.lang==='es'?meta.unit_es:meta.unit_en;
-  const A=getActiveIndicatorData(),stats=A.getStats(idx),sc=A.getScale();
+  const sLbl=sexLabel(),A=getActiveIndicatorData(),stats=A.getStats(idx),sc=A.getScale();
   if(newMap||!paths.size)buildMap();
   $('tooltip').hidden=true;
   for(const [code,p] of paths)p.setAttribute('fill',color(A.getVal(code,idx),sc));
@@ -234,12 +263,12 @@ function render(newMap=false){
   ranked=Object.entries(map.districts).map(([c,r])=>[c,r,A.getVal(c,idx)]).filter(([, ,v])=>v!==null).sort((a,b)=>b[2]-a[2]||a[0].localeCompare(b[0]));
 
   $('unitCount').textContent=fmt(map.count);
-  const waveAvail=meta.years.includes(state.year);
+  const yrsActive=meta.years_by_sex?.[state.sex]||meta.years,waveAvail=yrsActive.includes(state.year);
   $('sourceNote').textContent=waveAvail
-    ?`${indLbl} · ${t('censusShort')} ${state.year}: ${state.year===2025?t('sourceTables'):t('sourcePeople')}. ${t('map')} ${state.map}.${meta.notes?' '+meta.notes:''}`
-    :`${indLbl} · ${t('censusShort')} ${state.year}: ${t('noDataWave')} (${t('map')} ${state.map}).`;
+    ?`${indLbl} (${sLbl}) · ${t('censusShort')} ${state.year}: ${state.year===2025?t('sourceTables'):t('sourcePeople')}. ${t('map')} ${state.map}.${meta.notes?' '+meta.notes:''}`
+    :`${indLbl} (${sLbl}) · ${t('censusShort')} ${state.year}: ${t('noDataWave')} (${t('map')} ${state.map}).`;
   $('urlNotice').hidden=!invalid;$('urlNotice').textContent=t('invalid');
-  $('mapTitle').textContent=`${indLbl} · ${state.year} · ${t('map')} ${state.map}`;
+  $('mapTitle').textContent=`${indLbl} (${sLbl}) · ${state.year} · ${t('map')} ${state.map}`;
   $('mapVintage').textContent=vintage[state.lang][state.map];
 
   // Legend
@@ -257,12 +286,12 @@ function render(newMap=false){
     $('legendMin').textContent=fmtVal(sc.min);
   }
   const capEl=document.querySelector('.map-caption');
-  capEl.textContent=state.indicator==='pop_total'?t('mapCaption'):(state.measure==='pct'?t('mapCaptionPct'):(state.measure==='ratio'?t('mapCaptionRatio'):t('mapCaptionCount')));
+  capEl.textContent=state.indicator==='pop_total'&&state.sex==='total'?t('mapCaption'):(state.measure==='pct'?t('mapCaptionPct'):(state.measure==='ratio'?t('mapCaptionRatio'):t('mapCaptionCount')));
 
   // Detail summary
   $('detailKicker').textContent=t(sel?'selected':'national');
   $('detailName').textContent=sel?sel.name:'Perú';
-  $('detailMeta').textContent=sel?`${state.district} · ${sel.province} · ${sel.department} · ${t('censusShort')} ${state.year} / ${t('map')} ${state.map}`:`${indLbl} · ${t('censusShort')} ${state.year} · ${t('map')} ${state.map}`;
+  $('detailMeta').textContent=sel?`${state.district} · ${sel.province} · ${sel.department} · ${sLbl} · ${t('censusShort')} ${state.year} / ${t('map')} ${state.map}`:`${indLbl} (${sLbl}) · ${t('censusShort')} ${state.year} · ${t('map')} ${state.map}`;
   const selVal=sel?A.getVal(state.district,idx):stats.nat;
   $('detailValue').textContent=fmtVal(selVal);
   const rank=sel?ranked.findIndex(([c])=>c===state.district)+1:0;
@@ -280,7 +309,7 @@ function render(newMap=false){
   document.querySelector('.ranking-grid>div:first-child h4').textContent=isPop?t('top'):t('topVal');
   document.querySelector('.ranking-grid>div:last-child h4').textContent=isPop?t('bottom'):t('bottomVal');
 
-  renderSeries(A,indLbl);renderRankings(indLbl);renderTable(A);downloads();
+  renderSeries(A,indLbl);renderRankings(indLbl,sLbl);renderTable(A);downloads();
   $('vintageNotes').innerHTML=Y.map(y=>`<p>${esc(vintage[state.lang][y])}</p>`).join('');
   reserveBilingualSpace();updateSelectionBox();
   window.scrollTo({top:scroll,behavior:'instant'});
@@ -304,13 +333,13 @@ function renderSeries(A,indLbl){
   Y.forEach((yr,i)=>{svg+=`<text x="${x(i)}" y="130" text-anchor="middle" ${i===active?'style="fill:#C8102E;font-weight:700"':''}>${yr}</text>`;});
   $('series').innerHTML=svg;
   const refLabel=(state.measure==='count')?t('reference'):t('natRate');
-  $('seriesLegend').innerHTML=`<span>${esc(state.district?map.districts[state.district].name:t('total'))}</span><span class="reference">${esc(refLabel)}</span>`;
+  $('seriesLegend').innerHTML=`<span>${esc(state.district?map.districts[state.district].name:t('total'))} (${esc(sexLabel())})</span><span class="reference">${esc(refLabel)}</span>`;
   $('seriesHead').innerHTML='<tr><th>'+t('censusShort')+'</th>'+Y.map(yr=>`<th class="${yr===state.year?'active':''}">${yr}</th>`).join('')+'</tr>';
   $('seriesBody').innerHTML=[vals,ref].map((v,j)=>`<tr><th>${esc(j?refLabel:(state.district?t('district'):t('total')))}</th>${v.map((n,i)=>`<td class="${Y[i]===state.year?'active':''}" data-value="${n===null?'null':n}">${fmtVal(n)}</td>`).join('')}</tr>`).join('');
 }
 
-function renderRankings(indLbl){
-  $('rankingTitle').textContent=`${indLbl} · ${state.year} · ${t('map')} ${state.map}`;
+function renderRankings(indLbl,sLbl){
+  $('rankingTitle').textContent=`${indLbl} (${sLbl}) · ${state.year} · ${t('map')} ${state.map}`;
   if(!ranked.length){$('top').innerHTML=`<li style="padding:8px;color:var(--muted)">${t('noObs')}</li>`;$('bottom').innerHTML=`<li style="padding:8px;color:var(--muted)">${t('noObs')}</li>`;return;}
   const topMax=Math.max(1e-9,ranked[0][2]);
   for(const [id,rows] of [['top',ranked.slice(0,10)],['bottom',[...ranked].sort((a,b)=>a[2]-b[2]||a[0].localeCompare(b[0])).slice(0,10)]]){
@@ -336,14 +365,14 @@ function renderTable(A=getActiveIndicatorData()){
   state.page=Math.min(state.page,pages-1);
   const rows=filtered.slice(state.page*30,(state.page+1)*30);
   $('districtRows').innerHTML=rows.length?rows.map(([c,r])=>`<tr data-code="${c}" aria-selected="${state.district===c}"><td>${c}</td><td><button data-code="${c}" aria-label="${esc(t('selectedLabel')+' '+r.name+' '+c)}">${esc(r.name)}</button></td><td>${esc(r.province)}</td><td>${esc(r.department)}</td>${Y.map((_,yi)=>`<td>${fmtVal(A.getVal(c,yi))}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="8">${t('noResults')}</td></tr>`;
-  $('resultCount').textContent=`${fmt(filtered.length)} ${t('results')} · ${t('map')} ${state.map}`;
+  $('resultCount').textContent=`${fmt(filtered.length)} ${t('results')} · ${sexLabel()} · ${t('map')} ${state.map}`;
   $('selectionStatus').textContent=state.district?`${t('selectedLabel')}: ${D.maps[state.map].districts[state.district].name} (${state.district}). ${rows.some(([c])=>c===state.district)?'':t('selectedHidden')}`:t('noSelection');
   $('pageNumber').textContent=`${t('page')} ${state.page+1} / ${pages}`;
   $('previous').disabled=state.page===0;$('next').disabled=state.page>=pages-1;$('direction').textContent=state.desc?'Z–A':'A–Z';
 }
 function downloads(){
   const m=state.map,y=state.year,jpg=`downloads/mapa_${m}_censo_${y}_log10.jpg`;
-  const jpgLbl=state.indicator==='pop_total'?t('jpg'):t('jpgPop');
+  const jpgLbl=state.indicator==='pop_total'&&state.sex==='total'?t('jpg'):t('jpgPop');
   for(const id of ['activeJpg','jpgDownload']){$(id).href=jpg;$(id).textContent=jpgLbl;}
   for(const [id,file] of [['longCsv',`population_${m}_long.csv`],['wideCsv',`population_${m}_wide.csv`],['gpkg',`map_${m}.gpkg`],['geojson',`map_${m}.geojson`]])$(id).href='downloads/'+file;
   $('downloadMapTitle').textContent=`${t('map')} ${m} · ${fmt(D.maps[m].count)}`;
@@ -351,9 +380,9 @@ function downloads(){
 function filteredCSV(allRows=false){
   const A=getActiveIndicatorData(),meta=IND_MAP.get(state.indicator);
   const src=allRows?Object.entries(D.maps[state.map].districts):filtered;
-  const head=['target_architecture','indicator_id','measure','unit','district_code','district_name','province_code','province_name','department_code','department_name',...Y.flatMap(y=>[`value_${y}`,`num_${y}`,`den_${y}`])];
+  const head=['target_architecture','indicator_id','sex','measure','unit','district_code','district_name','province_code','province_name','department_code','department_name',...Y.flatMap(y=>[`value_${y}`,`num_${y}`,`den_${y}`])];
   const quote=v=>typeof v==='number'?String(v):v===null||v===undefined?'':'"'+String(v).replaceAll('"','""')+'"';
-  const rows=src.map(([c,r])=>[state.map,state.indicator,state.measure,meta.unit_es,c,r.name,r.province_code,r.province,r.department_code,r.department,...Y.flatMap((_,yi)=>{const cp=A.getComp(c,yi);return [A.getVal(c,yi),cp.n,cp.d];})]);
+  const rows=src.map(([c,r])=>[state.map,state.indicator,state.sex,state.measure,meta.unit_es,c,r.name,r.province_code,r.province,r.department_code,r.department,...Y.flatMap((_,yi)=>{const cp=A.getComp(c,yi);return [A.getVal(c,yi),cp.n,cp.d];})]);
   return '\ufeff'+[head,...rows].map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';
 }
 
@@ -378,6 +407,10 @@ $('measureButtons').addEventListener('click',e=>{
   const b=e.target.closest('[data-measure]');
   if(b&&!b.disabled)transition({measure:b.dataset.measure});
 });
+$('sexButtons').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sex]');
+  if(b&&!b.disabled)transition({sex:b.dataset.sex});
+});
 $('geometry').addEventListener('change',e=>transition({map:+e.target.value}));
 $('years').addEventListener('click',e=>{const b=e.target.closest('[data-year]');if(b)transition({year:+b.dataset.year});});
 for(const l of ['es','en'])$(l).addEventListener('click',()=>transition({lang:l}));
@@ -400,7 +433,7 @@ $('map').addEventListener('pointermove',e=>{
   if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved ||= Math.hypot(dx,dy)>5;const matrix=$('map').getScreenCTM(),sx=matrix.a,sy=matrix.d;view=[drag.view[0]-dx/sx,drag.view[1]-dy/sy,drag.view[2],drag.view[3]];applyView();return;}
   const code=e.target.dataset.code;if(!code||e.pointerType==='touch'){$('tooltip').hidden=true;return;}
   const r=D.maps[state.map].districts[code],rect=$('map').getBoundingClientRect(),A=getActiveIndicatorData();
-  $('tooltip').textContent=`${r.name} · ${code} | ${t('censusShort')} ${state.year} / ${t('map')} ${state.map}: ${fmtVal(A.getVal(code,Y.indexOf(state.year)))}`;
+  $('tooltip').textContent=`${r.name} · ${code} | ${sexLabel()} · ${t('censusShort')} ${state.year} / ${t('map')} ${state.map}: ${fmtVal(A.getVal(code,Y.indexOf(state.year)))}`;
   $('tooltip').hidden=false;
   $('tooltip').style.left=Math.max(6,Math.min(rect.width-240,e.clientX-rect.left+15))+'px';
   $('tooltip').style.top=Math.max(6,Math.min(rect.height-90,e.clientY-rect.top+15))+'px';
@@ -415,7 +448,8 @@ function triggerDownload(csvText,filename){
 }
 function renderPanelJpgDataURL(){
   const meta=IND_MAP.get(state.indicator),A=getActiveIndicatorData(),sc=A.getScale(),g=G[state.map];
-  const availYrs=Y.filter((yr,yi)=>meta.years.includes(yr)&&A.getStats(yi).avail>0);
+  const yrsActive=meta.years_by_sex?.[state.sex]||meta.years;
+  const availYrs=Y.filter((yr,yi)=>yrsActive.includes(yr)&&A.getStats(yi).avail>0);
   if(!availYrs.length)return null;
   const n=availYrs.length,cols=n===4?2:n,rows=n===4?2:1;
   const pad=48,hdrH=124,ftrH=58,legW=230,gap=28;
@@ -426,16 +460,15 @@ function renderPanelJpgDataURL(){
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const ctx=cv.getContext('2d');
   ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,W,H);
-  // Top carmine bar & title
   ctx.fillStyle='#C8102E';ctx.fillRect(pad,pad,W-pad*2,5);
   const indLbl=state.lang==='es'?meta.label_es:meta.label_en;
+  const sLbl=sexLabel();
   const unitLbl=state.measure==='pct'?'%':(state.measure==='ratio'?(state.lang==='es'?meta.unit_es:meta.unit_en):(state.indicator==='pop_total'?t('people'):(state.lang==='es'?meta.unit_es:meta.unit_en)));
   const modeLbl=state.measure==='pct'?'%':(state.measure==='ratio'?t('modeRatio'):t('modeCount'));
   ctx.fillStyle='#27313D';ctx.font='700 32px system-ui,-apple-system,Segoe UI,sans-serif';
-  ctx.fillText(indLbl,pad,pad+48,W-pad*2);
+  ctx.fillText(`${indLbl} — ${sLbl}`,pad,pad+48,W-pad*2);
   ctx.fillStyle='#667085';ctx.font='500 20px system-ui,-apple-system,Segoe UI,sans-serif';
-  ctx.fillText(`${t('map')} ${state.map} (${fmt(D.maps[state.map].count)} ${t('districts')}) · ${modeLbl} (${unitLbl}) · ${t('censusShort')}: ${availYrs.join(', ')}`,pad,pad+82,W-pad*2);
-  // Draw each available census panel
+  ctx.fillText(`${t('map')} ${state.map} (${fmt(D.maps[state.map].count)} ${t('districts')}) · ${t('sexLabel')}: ${sLbl} · ${modeLbl} (${unitLbl}) · ${t('censusShort')}: ${availYrs.join(', ')}`,pad,pad+82,W-pad*2);
   const mapEntries=Object.entries(g.paths);
   availYrs.forEach((yr,k)=>{
     const yi=Y.indexOf(yr),st=A.getStats(yi);
@@ -443,13 +476,11 @@ function renderPanelJpgDataURL(){
     const x0=pad+col*(cellW+gap),y0=pad+hdrH+row*(cellH+gap);
     ctx.fillStyle='#F5F7FA';ctx.fillRect(x0,y0,cellW,cellH);
     ctx.strokeStyle='#DCE2E8';ctx.lineWidth=2;ctx.strokeRect(x0,y0,cellW,cellH);
-    // Panel header
     ctx.fillStyle='#C8102E';ctx.font='700 26px system-ui,-apple-system,Segoe UI,sans-serif';
     ctx.fillText(`${yr}`,x0+18,y0+36);
     ctx.fillStyle='#27313D';ctx.font='600 18px system-ui,-apple-system,Segoe UI,sans-serif';
-    const natTxt=`Perú: ${fmtVal(st.nat)}  ·  n = ${fmt(st.avail)}`;
+    const natTxt=`Perú (${sLbl}): ${fmtVal(st.nat)}  ·  n = ${fmt(st.avail)}`;
     ctx.fillText(natTxt,x0+96,y0+34,cellW-114);
-    // Fit geometry into inner box
     const innerPad=18,topBar=48,iw=cellW-innerPad*2,ih=cellH-topBar-innerPad;
     const scale=Math.min(iw/g.width,ih/1000);
     const ox=x0+innerPad+(iw-g.width*scale)/2,oy=y0+topBar+(ih-1000*scale)/2;
@@ -462,7 +493,6 @@ function renderPanelJpgDataURL(){
     }
     ctx.restore();
   });
-  // Shared colorbar legend on the right
   const lx=pad+cols*cellW+(cols-1)*gap+gap,ly=pad+hdrH;
   const lh=rows*cellH+(rows-1)*gap;
   ctx.fillStyle='#FFFFFF';ctx.fillRect(lx,ly,legW,lh);
@@ -488,28 +518,26 @@ function renderPanelJpgDataURL(){
   ctx.fillText(sc.type==='empty'?'—':fmtVal(sc.min),lblX,barY+barH-12,legW-72);
   ctx.fillStyle='#667085';ctx.font='500 14px system-ui,-apple-system,Segoe UI,sans-serif';
   ctx.fillText(t('minimum'),lblX,barY+barH+8);
-  // NA swatch
   const naY=barY+barH+42;
   ctx.fillStyle='rgb(130,139,147)';ctx.fillRect(barX,naY,20,20);
   ctx.fillStyle='#27313D';ctx.font='500 15px system-ui,-apple-system,Segoe UI,sans-serif';
   ctx.fillText(t('naKey'),barX+28,naY+15,legW-58);
-  // Footer
   const fy=H-pad-18;
   ctx.fillStyle='#667085';ctx.font='500 15px system-ui,-apple-system,Segoe UI,sans-serif';
-  ctx.fillText(`Perú · Observatorio Censal · Favio Leiva · INEI (${availYrs.join('–')})`,pad,fy);
-  return {dataUrl:cv.toDataURL('image/jpeg',0.94),filename:`${state.indicator}_${state.measure}_mapa_${state.map}_panel_${availYrs.join('_')}.jpg`,width:W,height:H,years:availYrs};
+  ctx.fillText(`Perú · Observatorio Censal y de Género · Favio Leiva · INEI (${availYrs.join('–')})`,pad,fy);
+  return {dataUrl:cv.toDataURL('image/jpeg',0.94),filename:`${state.indicator}_${state.sex}_${state.measure}_mapa_${state.map}_panel_${availYrs.join('_')}.jpg`,width:W,height:H,years:availYrs,sex:state.sex};
 }
 function exportPanelJpg(){
   const res=renderPanelJpgDataURL();
   if(!res)return;
   const a=document.createElement('a');a.href=res.dataUrl;a.download=res.filename;a.click();
 }
-$('filteredDownload').addEventListener('click',()=>triggerDownload(filteredCSV(false),`${state.indicator}_map_${state.map}_filtered.csv`));
-$('activeIndicatorCsv')?.addEventListener('click',()=>triggerDownload(filteredCSV(true),`${state.indicator}_map_${state.map}_all_censuses.csv`));
+$('filteredDownload').addEventListener('click',()=>triggerDownload(filteredCSV(false),`${state.indicator}_${state.sex}_map_${state.map}_filtered.csv`));
+$('activeIndicatorCsv')?.addEventListener('click',()=>triggerDownload(filteredCSV(true),`${state.indicator}_${state.sex}_map_${state.map}_all_censuses.csv`));
 $('panelJpgBtn')?.addEventListener('click',exportPanelJpg);
 $('dialogPanelJpgBtn')?.addEventListener('click',exportPanelJpg);
 
-addEventListener('popstate',async()=>{const prev=state.map;Object.assign(state,readURL());await loadModule(IND_MAP.get(state.indicator).module_id);if(prev!==state.map){state.search='';state.page=0;state.sort='code';state.desc=false;$('search').value='';}render(prev!==state.map);});
+addEventListener('popstate',async()=>{const prev=state.map;Object.assign(state,readURL());await loadChunk(IND_MAP.get(state.indicator).module_id,state.sex);if(prev!==state.map){state.search='';state.page=0;state.sort='code';state.desc=false;$('search').value='';}render(prev!==state.map);});
 function openDialog(id){const dialog=$(id);dialog.showModal();if(id==='tableDialog')$('search').focus();dialog.scrollTop=0;}
 $('openTable').addEventListener('click',()=>openDialog('tableDialog'));
 $('openDownloads').addEventListener('click',()=>openDialog('downloadsDialog'));
@@ -523,9 +551,9 @@ document.querySelectorAll('#referencesDialog a[download]').forEach(link=>{const 
 
 (async()=>{
   Object.assign(state,readURL());
-  await loadModule(IND_MAP.get(state.indicator).module_id);
+  await loadChunk(IND_MAP.get(state.indicator).module_id,state.sex);
   url(false);
   render(true);
 })();
-window.PERU_TEST={getState:()=>({...state}),getView:()=>[...view],transition,loadModule,getActiveIndicatorData,color,colorPosition,rgbAt,seriesValues,filteredCSV,renderPanelJpgDataURL,filterCodes:()=>filtered.map(([c])=>c),rankingCodes:()=>ranked.map(([c])=>c),translations:copy,segmentsForValues:vals=>segments(vals,i=>Y[i],v=>v)};
+window.PERU_TEST={getState:()=>({...state}),getView:()=>[...view],transition,loadChunk,getActiveIndicatorData,color,colorPosition,rgbAt,seriesValues,filteredCSV,renderPanelJpgDataURL,filterCodes:()=>filtered.map(([c])=>c),rankingCodes:()=>ranked.map(([c])=>c),translations:copy,segmentsForValues:vals=>segments(vals,i=>Y[i],v=>v)};
 })();
