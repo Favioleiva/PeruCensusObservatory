@@ -246,7 +246,7 @@ function reserveBilingualSpace(){
     Object.assign(clone.style,{position:'fixed',left:'-10000px',top:'0',visibility:'hidden',width:width+'px',height:'auto',minHeight:'0',maxHeight:'none',margin:'0',flex:'none'});
     el.parentElement.append(clone);let max=0;
     for(const lang of ['es','en']){clone.lang=lang;if(selector==='.coverage')clone.innerHTML=texts[lang][selector];else clone.textContent=texts[lang][selector];max=Math.max(max,clone.getBoundingClientRect().height);}
-    clone.remove();el.style.height=Math.ceil(max)+'px';
+    clone.remove();el.style.minHeight=Math.ceil(max)+'px';
   }
 }
 
@@ -322,18 +322,46 @@ function seriesValues(A=getActiveIndicatorData()){
 function segments(vals,x,y){let seg=[],all=[];vals.forEach((v,i)=>{if(v===null||v===undefined){if(seg.length)all.push(seg);seg=[];}else seg.push([x(i),y(v)]);});if(seg.length)all.push(seg);return all;}
 function renderSeries(A,indLbl){
   const map=D.maps[state.map],vals=seriesValues(A),ref=Y.map((_,i)=>A.getStats(i).ref);
-  const allNums=[...vals,...ref].filter(v=>v!==null&&v!==undefined);
-  const max=allNums.length?Math.max(1e-6,Math.max(...allNums)*1.12):1;
-  const x=i=>54+(Y[i]-1993)/(2025-1993)*460,y=v=>100-v/max*75;
-  let svg='';
-  for(const f of [0,.5,1]){const yy=y(max*f);svg+=`<line x1="54" y1="${yy}" x2="514" y2="${yy}" stroke="#DCE2E8" stroke-dasharray="3 4"/><text x="48" y="${yy+4}" text-anchor="end">${esc(state.measure==='pct'?Math.round(max*f)+'%':new Intl.NumberFormat(state.lang,{notation:'compact',maximumFractionDigits:1}).format(max*f))}</text>`;}
+  const obsNums=vals.filter(v=>v!==null&&v!==undefined);
+  const refNums=ref.filter(v=>v!==null&&v!==undefined);
+  const maxObs=obsNums.length?Math.max(1e-6,Math.max(...obsNums)*1.12):1;
+  const maxRef=refNums.length?Math.max(1e-6,Math.max(...refNums)*1.12):1;
+  const ratio=Math.max(maxObs,maxRef)/Math.max(1e-9,Math.min(maxObs,maxRef));
+  const useDual=(obsNums.length>0&&refNums.length>0&&ratio>=3.0);
+  const x=i=>58+(Y[i]-1993)/(2025-1993)*456;
+  const fmtAxis=v=>state.measure==='pct'?Math.round(v)+'%':new Intl.NumberFormat(state.lang,{notation:'compact',maximumFractionDigits:1}).format(v);
   const active=Y.indexOf(state.year);
-  svg+=`<line x1="${x(active)}" y1="20" x2="${x(active)}" y2="108" stroke="#A3AFBD"/>`;
-  [ref,vals].forEach((v,j)=>{const col=j?'#C8102E':'#667085';for(const seg of segments(v,x,y)){if(seg.length>1)svg+=`<polyline class="${j?'observed':'reference'}" points="${seg.map(p=>p.join(',')).join(' ')}" stroke="${col}" stroke-width="2" fill="none" ${j?'':'stroke-dasharray="4 4"'}/>`;}v.forEach((n,i)=>{if(n!==null&&n!==undefined)svg+=`<circle cx="${x(i)}" cy="${y(n)}" r="${i===active?5:3.5}" fill="${col}"><title>${Y[i]}: ${fmtVal(n)}</title></circle>`;});});
-  Y.forEach((yr,i)=>{svg+=`<text x="${x(i)}" y="130" text-anchor="middle" ${i===active?'style="fill:#C8102E;font-weight:700"':''}>${yr}</text>`;});
-  $('series').innerHTML=svg;
+  const obsTitle=state.district?map.districts[state.district].name:t('total');
   const refLabel=(state.measure==='count')?t('reference'):t('natRate');
-  $('seriesLegend').innerHTML=`<span>${esc(state.district?map.districts[state.district].name:t('total'))} (${esc(sexLabel())})</span><span class="reference">${esc(refLabel)}</span>`;
+  let svg='';
+  if(useDual){
+    $('series').setAttribute('viewBox','0 0 540 212');
+    const y1=v=>88-(v/maxObs)*62;
+    const y2=v=>182-(v/maxRef)*62;
+    svg+=`<g class="series-panel-obs"><text x="58" y="15" style="font-size:11px;font-weight:700;fill:#C8102E">${esc(obsTitle)} (${esc(sexLabel())})</text>`;
+    for(const f of [0,.5,1]){const yy=y1(maxObs*f);svg+=`<line x1="58" y1="${yy}" x2="514" y2="${yy}" stroke="#DCE2E8" stroke-dasharray="3 4"/><text x="52" y="${yy+4}" text-anchor="end" style="font-size:11px">${esc(fmtAxis(maxObs*f))}</text>`;}
+    svg+=`<line x1="${x(active)}" y1="22" x2="${x(active)}" y2="92" stroke="#A3AFBD"/>`;
+    for(const seg of segments(vals,x,y1)){if(seg.length>1)svg+=`<polyline class="observed" points="${seg.map(p=>p.join(',')).join(' ')}" stroke="#C8102E" stroke-width="2.2" fill="none"/>`;}
+    vals.forEach((n,i)=>{if(n!==null&&n!==undefined)svg+=`<circle class="obs-pt" cx="${x(i)}" cy="${y1(n)}" r="${i===active?5:3.5}" fill="#C8102E"><title>${Y[i]}: ${fmtVal(n)}</title></circle>`;});
+    svg+=`</g><line x1="12" y1="102" x2="528" y2="102" stroke="#DCE2E8"/><g class="series-panel-ref"><text x="58" y="114" style="font-size:11px;font-weight:700;fill:#525C6C">${esc(refLabel)}</text>`;
+    for(const f of [0,.5,1]){const yy=y2(maxRef*f);svg+=`<line x1="58" y1="${yy}" x2="514" y2="${yy}" stroke="#DCE2E8" stroke-dasharray="3 4"/><text x="52" y="${yy+4}" text-anchor="end" style="font-size:11px">${esc(fmtAxis(maxRef*f))}</text>`;}
+    svg+=`<line x1="${x(active)}" y1="118" x2="${x(active)}" y2="186" stroke="#A3AFBD"/>`;
+    for(const seg of segments(ref,x,y2)){if(seg.length>1)svg+=`<polyline class="reference" points="${seg.map(p=>p.join(',')).join(' ')}" stroke="#525C6C" stroke-width="2" stroke-dasharray="4 4" fill="none"/>`;}
+    ref.forEach((n,i)=>{if(n!==null&&n!==undefined)svg+=`<circle class="ref-pt" cx="${x(i)}" cy="${y2(n)}" r="${i===active?5:3.5}" fill="#525C6C"><title>${Y[i]}: ${fmtVal(n)}</title></circle>`;});
+    svg+=`</g>`;
+    Y.forEach((yr,i)=>{svg+=`<text x="${x(i)}" y="204" text-anchor="middle" style="font-size:12px;${i===active?'fill:#C8102E;font-weight:700':''}">${yr}</text>`;});
+  }else{
+    $('series').setAttribute('viewBox','0 0 540 140');
+    const allNums=[...obsNums,...refNums];
+    const max=allNums.length?Math.max(1e-6,Math.max(...allNums)*1.12):1;
+    const y=v=>100-v/max*75;
+    for(const f of [0,.5,1]){const yy=y(max*f);svg+=`<line x1="58" y1="${yy}" x2="514" y2="${yy}" stroke="#DCE2E8" stroke-dasharray="3 4"/><text x="52" y="${yy+4}" text-anchor="end" style="font-size:11px">${esc(fmtAxis(max*f))}</text>`;}
+    svg+=`<line x1="${x(active)}" y1="20" x2="${x(active)}" y2="108" stroke="#A3AFBD"/>`;
+    [ref,vals].forEach((v,j)=>{const col=j?'#C8102E':'#525C6C';for(const seg of segments(v,x,y)){if(seg.length>1)svg+=`<polyline class="${j?'observed':'reference'}" points="${seg.map(p=>p.join(',')).join(' ')}" stroke="${col}" stroke-width="2" fill="none" ${j?'':'stroke-dasharray="4 4"'}/>`;}v.forEach((n,i)=>{if(n!==null&&n!==undefined)svg+=`<circle class="${j?'obs-pt':'ref-pt'}" cx="${x(i)}" cy="${y(n)}" r="${i===active?5:3.5}" fill="${col}"><title>${Y[i]}: ${fmtVal(n)}</title></circle>`;});});
+    Y.forEach((yr,i)=>{svg+=`<text x="${x(i)}" y="130" text-anchor="middle" style="font-size:12px;${i===active?'fill:#C8102E;font-weight:700':''}">${yr}</text>`;});
+  }
+  $('series').innerHTML=svg;
+  $('seriesLegend').innerHTML=`<span>${esc(obsTitle)} (${esc(sexLabel())})</span><span class="reference">${esc(refLabel)}</span>`;
   $('seriesHead').innerHTML='<tr><th>'+t('censusShort')+'</th>'+Y.map(yr=>`<th class="${yr===state.year?'active':''}">${yr}</th>`).join('')+'</tr>';
   $('seriesBody').innerHTML=[vals,ref].map((v,j)=>`<tr><th>${esc(j?refLabel:(state.district?t('district'):t('total')))}</th>${v.map((n,i)=>`<td class="${Y[i]===state.year?'active':''}" data-value="${n===null?'null':n}">${fmtVal(n)}</td>`).join('')}</tr>`).join('');
 }
@@ -546,6 +574,37 @@ document.querySelectorAll('a[href="#downloads"],a[href="#method"],a[href="#discu
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();d.close();}}));
 addEventListener('resize',()=>{if(window.PERU_READY){reserveBilingualSpace();updateSelectionBox();}});
+if(typeof ResizeObserver!=='undefined'){
+  const stageEl=document.querySelector('.map-stage');
+  if(stageEl){
+    let rTimer=null;
+    new ResizeObserver(()=>{
+      if(!window.PERU_READY)return;
+      clearTimeout(rTimer);
+      rTimer=setTimeout(()=>{updateSelectionBox();},40);
+    }).observe(stageEl);
+  }
+}
+function bindApaCopy(btnId,textId,statusId){
+  $(btnId)?.addEventListener('click',async()=>{
+    const txt=$(textId)?.textContent?.trim()||'';
+    const st=$(statusId);
+    if(!txt)return;
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(txt);
+      }else{
+        const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+      }
+      if(st){st.textContent=t('copiedApa');setTimeout(()=>{if(st.textContent===t('copiedApa'))st.textContent='';},3000);}
+    }catch(_){
+      if(st)st.textContent=t('copyApaFail');
+    }
+  });
+}
+bindApaCopy('copyApaBtn','apaCitationText','copyApaStatus');
+bindApaCopy('copyApaMainBtn','apaMainText','copyApaMainStatus');
 document.querySelectorAll('[data-reference]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();a.closest('dialog')?.close();openDialog('referencesDialog');const ref=$('ref-'+a.dataset.reference);ref.focus({preventScroll:true});ref.scrollIntoView({block:'center',behavior:'instant'});}));
 document.querySelectorAll('#referencesDialog a[download]').forEach(link=>{const name=link.getAttribute('href').split('/').pop();if(!window.PERU_REFERENCE_EXPORTS?.[name])return;link.addEventListener('click',e=>{e.preventDefault();const data=window.PERU_REFERENCE_EXPORTS[name],blob=new Blob([data],{type:name.endsWith('.json')?'application/json;charset=utf-8':'application/x-bibtex;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});});
 

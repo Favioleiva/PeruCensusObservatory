@@ -40,3 +40,16 @@ Bibliografía: downloads/references.bib; catálogo: downloads/references_catalog
 Square selection works from map, ranking and table. Discussion and Sources
 are available from navigation in ES/EN, with a local source catalog and BibTeX.
 Institutional links require a deliberate click; no automatic web requests.
+
+CONTRACT 08 / CONTRATO 08 — RESPONSIVE UI/UX & APA 7 CITATION (2026)
+Responsive layout engineering, cross-browser validation (Chromium, Firefox, WebKit),
+dual-panel statistical series visualization, and bilingual APA 7th edition citation
+integration (HTML #referencesDialog + CITATION.cff + README.md).
+
+Cómo citar (APA 7):
+Leiva, F. (2026). Observatorio Censal del Perú (1993–2025): Panel distrital armonizado en cuatro geometrías territoriales [Aplicación web y conjunto de datos]. https://geo4peru2026.netlify.app/ (Código fuente: https://github.com/Favioleiva/PeruCensusObservatory)
+
+How to cite (APA 7):
+Leiva, F. (2026). Peru Census Observatory (1993–2025): Harmonized district panel across four territorial architectures [Web application and dataset]. https://geo4peru2026.netlify.app/ (Source code: https://github.com/Favioleiva/PeruCensusObservatory)
+
+Powered by Gemini 4 Neon in Antigravity.

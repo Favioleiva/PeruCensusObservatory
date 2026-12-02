@@ -5,6 +5,7 @@
 !/.gitattributes
 !/.gitignore
 !/.nojekyll
+!/CITATION.cff
 !/CREDITS.txt
 !/LICENSE
 !/README.md

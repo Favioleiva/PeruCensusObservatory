@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "Peru Census Observatory (1993–2025): Harmonized district panel across four territorial architectures"
+message: "If you use this observatory or its harmonized district panel in your research, please cite it using the metadata below (APA 7th edition supported)."
+type: software
+authors:
+  - family-names: Leiva
+    given-names: Favio
+year: 2026
+date-released: "2026-12-02"
+version: "2.0.0-c08"
+url: "https://geo4peru2026.netlify.app/"
+repository-code: "https://github.com/Favioleiva/PeruCensusObservatory"
+license: MIT
+abstract: >-
+  Interactive bilingual (ES/EN) web observatory and harmonized district-level
+  panel of Peruvian Population and Housing Censuses (1993, 2007, 2017, and 2025)
+  across four fixed territorial architectures (1,793; 1,834; 1,874; and 1,892
+  districts), covering 211 indicators (168 with 2025 CPV2025 coverage)
+  disaggregated by sex (Total, Men, Women).
+keywords:
+  - Peru
+  - Census
+  - INEI
+  - CPV2025
+  - Spatial Harmonization
+  - Gender Observatory
+  - District Panel
+  - GIS
+preferred-citation:
+  type: software
+  authors:
+    - family-names: Leiva
+      given-names: Favio
+  title: "Peru Census Observatory (1993–2025): Harmonized district panel across four territorial architectures"
+  year: 2026
+  url: "https://geo4peru2026.netlify.app/"
+  repository-code: "https://github.com/Favioleiva/PeruCensusObservatory"
